@@ -46,91 +46,6 @@
 
   .logo { display: block; width: 130px; height: auto; margin: 0 auto 1.5rem; }
 
-  /* ====== SATU ITEM ANDALAN ====== */
-  .item {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 1rem;
-    margin: 1.5rem 0;
-  }
-  .item.balik .teks { order: 2; }
-  .item svg { width: 100%; height: auto; display: block; }
-  h2 {
-    font-weight: 400;
-    font-size: clamp(1.4rem, 5.5vw, 2rem);
-    line-height: 1.15;
-    margin: 0 0 0.6rem;
-  }
-  .ket {
-    font-style: italic;
-    font-weight: 300;
-    font-size: 0.95rem;
-    color: var(--tinta-redup);
-    margin: 0 0 0.6rem;
-    max-width: 17rem;
-  }
-  .harga { font-weight: 500; color: var(--karamel); font-variant-numeric: tabular-nums; }
-
-
-  /* ====== FOTO YANG BISA DIKLIK ====== */
-  .foto-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--tinta-redup);
-    text-decoration: none;
-  }
-  .foto {
-    width: 82%;
-    max-width: 240px;
-    height: auto;
-    display: block;
-    filter: drop-shadow(0 14px 14px rgba(40, 25, 15, 0.22));
-    transition: transform 0.35s ease, filter 0.35s ease;
-  }
-  .catatan {
-    font-size: 0.8rem;
-    font-style: italic;
-    text-align: center;
-    line-height: 1.3;
-    border-bottom: 1px dashed currentColor;
-    transition: color 0.25s ease;
-  }
-  /* Gambar maju saat kursor di atasnya (komputer) */
-  @media (hover: hover) {
-    .foto-link:hover .foto {
-      transform: translateY(-6px) scale(1.08);
-      filter: drop-shadow(0 26px 22px rgba(40, 25, 15, 0.28));
-    }
-    .foto-link:hover .catatan { color: var(--karamel); }
-  }
-  /* Di HP: maju sebentar saat disentuh */
-  .foto-link:active .foto { transform: scale(1.05); }
-  .foto-link:focus-visible { outline: 3px solid var(--karamel); outline-offset: 6px; border-radius: 8px; }
-  @media (prefers-reduced-motion: reduce) {
-    .foto { transition: none; }
-  }
-
-  /* ====== TOMBOL MENU LENGKAP ====== */
-  .tombol {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-top: 1.5rem;
-    padding: 0.85rem 1.5rem;
-    border: 1.5px solid var(--tinta);
-    border-radius: 999px;
-    color: var(--tinta);
-    text-decoration: none;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-  }
-  .tombol:hover { background: var(--tinta); color: var(--latar); }
-  .tombol:focus-visible { outline: 3px solid var(--karamel); outline-offset: 3px; }
-  .tengah { text-align: center; }
-
   /* ====== BAWAH: nama usaha ala contoh ====== */
   footer {
     margin-top: 3rem;
@@ -336,30 +251,6 @@
   .sapa-skrip { display: block; font-family: var(--skrip); font-style: normal; font-size: 2.3rem; color: #2a1b14; }
   .sapa-teks { display: block; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--tinta-redup); }
 
-  /* ====== TIGA MENU ANDALAN: rapi & foto seukuran ====== */
-  .item {
-    grid-template-columns: 1fr 1fr; align-items: center; column-gap: 1.25rem;
-    margin: 0; padding: 1.75rem 0; border-top: 1px solid rgba(154, 91, 37, 0.2);
-  }
-  .item:first-of-type { border-top: 0; padding-top: 0.5rem; }
-  .item .teks { align-self: center; }
-  .item h2 { margin: 0 0 0.55rem; }
-  .item .ket { margin: 0 0 0.75rem; max-width: none; }
-  .item .harga { margin: 0; }
-  .foto-link { gap: 0.7rem; }
-  .foto-wadah {
-    width: 100%; max-width: 210px; aspect-ratio: 1 / 1; border-radius: 50%;
-    display: grid; place-items: center; overflow: visible;
-    background: radial-gradient(circle at 50% 42%, #fbf8f3 0%, #f3ece2 58%, #e9dfd2 100%);
-    box-shadow: inset 0 0 0 1px rgba(154, 91, 37, 0.12);
-  }
-  .foto-wadah .foto {
-    width: 78%; height: 78%; max-width: none; object-fit: contain;
-    filter: drop-shadow(0 12px 12px rgba(40, 25, 15, 0.22));
-  }
-  .catatan { max-width: 200px; font-size: 0.9rem; }
-  .foto-wadah .foto[alt="Roti kopi"] { width: 92%; height: 92%; }
-
   /* ====== STATUS DUA BARIS ====== */
   #ya-status { border-radius: 14px; padding: 0.4rem 0.85rem 0.4rem 0.75rem; text-align: left; line-height: 1.25; gap: 0.55rem; }
   #ya-status strong { display: block; font-weight: 500; font-size: 0.86rem; color: var(--tinta); }
@@ -426,84 +317,184 @@
 </style>
 <script src="pesan-online.js"></script>
 <link rel="stylesheet" href="desain.css">
+<style>
+/* =====================================================================
+   HALAMAN DEPAN: kartu menu yang digeser
+   Lingkaran terputus di belakang foto = bentuk lingkaran di logo.
+   ===================================================================== */
+.depan { --kg-lebar: min(268px, 72vw); line-height: 1.5; }
+.kg-isi { max-width: 1040px; margin: 0 auto; padding: 0 1.1rem; }
+.depan main { padding: max(1rem, env(safe-area-inset-top, 0px)) 0 2.5rem; }
+.kg-kepala { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.kg-kepala .logo-link { margin: 0; flex-shrink: 0; }
+.kg-kepala .logo { width: 76px; margin: 0; }
+.depan #ya-status { margin: 0; font-size: 0.86rem; font-weight: 500; padding: 0.45rem 0.85rem; white-space: normal; border-radius: 18px; color: var(--tinta); }
+.depan h1#ya-sapa {
+  background: none; border-radius: 0; color: var(--tinta); text-align: left;
+  padding-top: 0; padding-bottom: 0; margin: 0.6rem auto 0;
+  font: italic 600 clamp(1.95rem, 9vw, 3.1rem)/1.1 var(--serif); text-wrap: balance;
+}
+.depan main ul { margin: 0; padding: 0; list-style: none; }
+.depan main ul.kg-rel {
+  position: relative; display: flex; flex-direction: row; gap: 14px;
+  padding: 84px calc(50% - var(--kg-lebar) / 2) 18px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.kg-rel::-webkit-scrollbar { display: none; }
+.depan main .kg-rel > li {
+  flex: 0 0 var(--kg-lebar); scroll-snap-align: center; scroll-snap-stop: always;
+  padding: 0; border: 0; background: none; box-shadow: none; opacity: 1;
+}
+.kg-kartu {
+  --d: 0; --arah: 0;
+  position: relative; height: 344px; padding: 18px; border-radius: 28px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background: var(--warna); color: var(--krem);
+  transform-origin: 50% 100%; transform: scale(calc(1 - 0.13 * var(--d)));
+}
+.kg-cincin {
+  position: absolute; left: 50%; top: -26px; width: 222px; height: 222px; color: var(--aksen);
+  transform: translateX(-50%) rotate(calc(-28deg + 130deg * var(--arah)));
+}
+.kg-foto {
+  position: absolute; left: 50%; top: -72px; width: 236px; height: 272px; max-width: none;
+  object-fit: contain; object-position: 50% 100%;
+  transform: translateX(calc(-50% + 34px * var(--arah))) rotate(calc(7deg * var(--arah)));
+}
+.kg-foto.kg-bulat { top: -13px; width: 196px; height: 196px; border-radius: 50%; object-fit: cover; object-position: 50% 50%; }
+.kg-foto[src$="beranda-spesial.webp"] { clip-path: polygon(0 0, 100% 0, 100% 40%, 78% 91%, 77% 100%, 0 100%); }
+.depan main .kg-kartu .nama { position: relative; display: block; margin: 0; font: 700 1.5rem/1.12 var(--serif); letter-spacing: 0; text-transform: capitalize; color: inherit; }
+.kg-kartu .kg-pisah { display: none; }
+.kg-kartu .nama small { display: block; font: 500 0.95rem/1.35 var(--sans); }
+.depan main .kg-kartu .harga, .kg-kartu .kg-ket { position: relative; margin: 2px 0 0; font: 500 1rem/1.4 var(--sans); font-variant-numeric: tabular-nums; color: inherit; }
+.depan main .kg-kartu .ket { position: relative; margin: 0; font: 700 0.85rem/1.4 var(--sans); color: inherit; max-width: none; }
+.kg-aksi { position: relative; margin-top: 12px; }
+.kg-lihat, .kg-habis, .depan .kg-aksi .ya-tambah {
+  display: block; width: 100%; min-height: 48px; padding: 0 0.75rem; border: 0; border-radius: 14px;
+  background: var(--krem); color: var(--tinta); font: 700 1rem/48px var(--sans); text-align: center; text-decoration: none;
+}
+.depan .kg-aksi .ya-tambah:hover, .kg-lihat:hover { background: #fff; color: var(--tinta); }
+.depan .kg-aksi .ya-tambah:active, .kg-lihat:active { background: #f1dfc9; }
+.depan .kg-aksi .ya-ctl { display: flex; align-items: center; justify-content: space-between; gap: 0; border-radius: 14px; background: var(--krem); color: var(--tinta); }
+.depan .kg-aksi .ya-kurang, .depan .kg-aksi .ya-plus { width: 52px; height: 48px; border: 0; background: none; color: var(--tinta); font-weight: 700; font-size: 1.4rem; }
+.depan .kg-aksi .ya-jml { font-weight: 700; }
+.kg-aksi :focus-visible { outline: 3px solid var(--krem) !important; outline-offset: 3px !important; }
+/* Tombol "Lihat di menu" menggantikan tombol tambah saat pesan online tutup */
+.kg-aksi .ya-ctl ~ .kg-lihat, .kg-aksi .kg-lihat:has(~ .ya-ctl) { display: none; }
+.ya-tutup-pesan .kg-aksi .kg-lihat { display: block !important; }
+.kg-habis { background: rgba(255, 247, 238, 0.16); color: var(--krem); }
+.depan .ya-habis .kg-foto { filter: grayscale(0.8); }
+.depan main .ya-habis .nama, .depan main .ya-habis .harga { color: inherit; }
+/* Sebelum menu dari HPP datang: kartu polos dulu, supaya isinya tidak berganti-ganti */
+.yo-muat .kg-kartu > * { opacity: 0; }
+.kg-kendali { display: flex; justify-content: center; align-items: center; gap: 14px; }
+.kg-kendali button { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--garis); background: var(--kartu); color: var(--tinta); display: grid; place-items: center; cursor: pointer; }
+.kg-kendali button:hover { border-color: var(--karamel); }
+.kg-kendali button:focus-visible, .kg-rel:focus-visible, .depan main a:focus-visible { outline: 3px solid var(--karamel); outline-offset: 3px; }
+.kg-titik { display: flex; gap: 7px; }
+.kg-titik i { width: 8px; height: 8px; border-radius: 999px; background: #cdb9a1; }
+.kg-titik i.on { width: 24px; background: var(--karamel); }
+.depan .ya-info-pesan { margin-top: 1.4rem; font-size: 0.95rem; }
+.kg-bagian { margin-top: 2.25rem; }
+.depan main .kg-bagian h2 { display: block; margin: 0 0 0.4rem; font: 700 1.45rem/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--tinta); }
+.depan main .kg-bagian h2::after { display: none; }
+.depan main ul.kg-kategori { display: block; border-top: 1px solid var(--garis); }
+.depan main .kg-kategori li { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.kg-kategori a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 60px; border-bottom: 1px solid var(--garis); color: inherit; text-decoration: none; font-weight: 500; font-size: 1.08rem; }
+.kg-kategori a:hover { color: var(--karamel); }
+.kg-kategori span { color: #6f5b4a; font-size: 0.9rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.kg-temui { display: grid; gap: 1.25rem; align-content: start; }
+.kg-temui p { margin: 0; color: #6f5b4a; }
+.kg-temui a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--karamel); }
+@media (min-width: 760px) {
+  .depan { --kg-lebar: 310px; }
+  .kg-kepala .logo { width: 92px; }
+  .depan h1#ya-sapa { text-align: center; margin-top: 0; }
+  .depan main ul.kg-rel { gap: 26px; padding-top: 92px; }
+  .kg-kartu { height: 384px; padding: 22px; }
+  .kg-cincin { width: 256px; height: 256px; }
+  .kg-foto { width: 266px; height: 308px; }
+  .kg-foto.kg-bulat { top: -12px; width: 228px; height: 228px; }
+  .kg-bawah { display: grid; grid-template-columns: 1.2fr 1fr; column-gap: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .kg-kartu { --arah: 0 !important; } }
+</style>
 </head>
-<body>
+<body class="depan">
 
-<main class="halaman">
+<main>
 
-  <!-- Logo + sapaan (sejajar) -->
-  <div class="kepala-depan">
+  <div class="kg-isi kg-kepala">
     <a class="logo-link" href="index.html" aria-label="Ke halaman utama"><img class="logo" src="Gambar/logo.webp" alt="Logo YA Coffee &amp; Cake"></a>
-    <p id="ya-sapa"></p>
-  </div>
-
-  <!-- Jam buka + alamat (sejajar) -->
-  <div class="baris-info baris-info-depan">
     <p id="ya-status"></p>
-    <a class="ya-alamat" href="https://maps.app.goo.gl/dekxzZD5N3fKKTtY6" target="_blank" rel="noopener" aria-label="Buka lokasi di Google Maps: Jalan Tanjung Dako, depan gilingan daging">
-      <span class="ya-peta" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span>
-      <span><strong>Jl. Tanjung Dako</strong><small>depan gilingan daging</small></span>
-    </a>
   </div>
+  <h1 class="kg-isi" id="ya-sapa">Mau ngopi apa hari ini?</h1>
 
   <!--
-    TIGA MENU ANDALAN.
-    Ganti nama, keterangan, dan harga di bagian <h2>, <p class="ket">, dan <p class="harga">.
-    Ilustrasi bisa diganti foto: hapus <svg>...</svg> lalu tulis <img src="foto.png" alt="...">
+    KARTU MENU ANDALAN (digeser).
+    Isinya otomatis dari HPP: menu yang dicentang "Andalan" DAN punya foto. Lihat juga KG_FOTO_SEMENTARA di bawah.
+    Tiga kartu kategori ini tampil kalau menu andalan masih sedikit, atau kalau HPP tidak bisa dihubungi.
   -->
-
-  <!-- 1. Kopi susu gula aren -->
-  <!-- Harga "mulai" ditulis manual. Ubah angkanya di bawah kalau perlu. -->
-  <section class="item">
-    <div class="teks">
-      <h2>Racikan<br>Kopi Kami</h2>
-      <p class="ket">Dari es kopi susu gula aren andalan sampai V60 seduh manual. Diracik dari biji pilihan, dingin atau hangat, sesuai suasana harimu.</p>
-      <p class="harga">Mulai Rp12.000</p>
+  <section aria-label="Menu andalan">
+    <ul class="kg-rel" id="kg-rel" tabindex="0" aria-label="Geser untuk melihat menu andalan">
+      <li data-kg-foto="Gambar/beranda-kopi.webp" data-kg-kategori="kopi"><article class="kg-kartu" style="--warna:#9a5b25;--aksen:#e3ab6c">
+        <svg class="kg-cincin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" pathLength="100" stroke-dasharray="88 12"/></svg>
+        <img class="kg-foto" src="Gambar/beranda-kopi.webp" alt="">
+        <h2 class="nama">Aneka es kopi</h2><p class="kg-ket">Racikan dingin dan hangat</p>
+        <div class="kg-aksi"><a class="kg-lihat" href="menu.html#kopi">Lihat pilihannya</a></div>
+      </article></li>
+      <li data-kg-foto="Gambar/beranda-kue.webp" data-kg-kategori="kue"><article class="kg-kartu" style="--warna:#3a2118;--aksen:#c98c58">
+        <svg class="kg-cincin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" pathLength="100" stroke-dasharray="88 12"/></svg>
+        <img class="kg-foto kg-bulat" src="Gambar/beranda-kue.webp" alt="">
+        <h2 class="nama">Kue &amp; Roti</h2><p class="kg-ket">Teman minum kopi</p>
+        <div class="kg-aksi"><a class="kg-lihat" href="menu.html#kue">Lihat pilihannya</a></div>
+      </article></li>
+      <li data-kg-foto="Gambar/beranda-spesial.webp" data-kg-kategori="lainnya"><article class="kg-kartu" style="--warna:#3d5526;--aksen:#a9c27a">
+        <svg class="kg-cincin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" pathLength="100" stroke-dasharray="88 12"/></svg>
+        <img class="kg-foto" src="Gambar/beranda-spesial.webp" alt="">
+        <h2 class="nama">Non Coffee</h2><p class="kg-ket">Matcha, cokelat, dan teh</p>
+        <div class="kg-aksi"><a class="kg-lihat" href="menu.html#lainnya">Lihat pilihannya</a></div>
+      </article></li>
+    </ul>
+    <div class="kg-kendali">
+      <button type="button" id="kg-kiri" aria-label="Menu sebelumnya"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="kg-titik" id="kg-titik" aria-hidden="true"></div>
+      <button type="button" id="kg-kanan" aria-label="Menu berikutnya"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <!-- Foto kopi: bisa diklik, menuju halaman kopi.html -->
-    <a class="foto-link" href="menu.html#kopi" aria-label="Lihat semua menu kopi">
-      <span class="foto-wadah"><img class="foto" src="Gambar/beranda-kopi.webp" alt="Aneka es kopi YA Coffee &amp; Cake"></span>
-      <span class="catatan">Klik gambar untuk lebih banyak menu kopi&nbsp;<span aria-hidden="true">→</span></span>
-    </a>
   </section>
 
-  <!-- 2. Roti kopi -->
-  <section class="item balik item-kue">
-    <div class="teks">
-      <h2>Kue &amp;<br>Roti</h2>
-      <p class="ket">Pilihan manis untuk menemani kopimu: brownies cokelat yang pekat, cheesecake lembut, croissant renyah, sampai roti kopi andalan kami.</p>
+  <div class="kg-isi">
+    <div class="kg-bawah">
+      <section class="kg-bagian">
+        <h2>Semua menu</h2>
+        <!-- Harga "mulai" diisi otomatis dari HPP -->
+        <ul class="kg-kategori">
+          <li><a href="menu.html#kopi">Kopi <span data-kg-mulai="kopi"></span></a></li>
+          <li><a href="menu.html#lainnya">Non Coffee <span data-kg-mulai="lainnya"></span></a></li>
+          <li><a href="menu.html#kue">Kue &amp; Roti <span data-kg-mulai="kue"></span></a></li>
+          <li hidden><a href="menu.html#spesial">Spesial bulan ini <span data-kg-mulai="spesial"></span></a></li>
+        </ul>
+      </section>
+      <section class="kg-bagian kg-temui">
+        <div>
+          <h2>Jl. Tanjung Dako, Palu</h2>
+          <p>Depan gilingan daging</p>
+          <a href="https://maps.app.goo.gl/dekxzZD5N3fKKTtY6" target="_blank" rel="noopener">Buka di Google Maps</a>
+        </div>
+        <div>
+          <h2>Pesan kue untuk acara</h2>
+          <p>Tanya harga dan waktu pengambilan lewat WhatsApp.</p>
+          <a href="https://wa.me/6285186171117" target="_blank" rel="noopener">0851-8617-1117</a>
+        </div>
+      </section>
     </div>
-    <!-- Foto kue: bisa diklik, menuju tab Kue & roti -->
-    <a class="foto-link" href="menu.html#kue" aria-label="Lihat semua menu kue dan roti">
-      <span class="foto-wadah"><img class="foto foto-penuh" src="Gambar/beranda-kue.webp" loading="lazy" decoding="async" alt="Brownies cokelat"></span>
-      <span class="catatan">Klik gambar untuk lebih banyak menu kue dan roti&nbsp;<span aria-hidden="true">→</span></span>
-    </a>
-  </section>
 
-  <!-- 3. Matcha latte -->
-  <section class="item item-spesial">
-    <div class="teks">
-      <h2>Spesial<br>Bulan Ini</h2>
-      <p class="ket">Racikan terbatas yang berganti tiap bulan: matcha yang lembut, kopi dengan sentuhan baru, dan kue atau roti hangat sebagai teman minumnya. Cicipi sebelum berganti.</p>
-    </div>
-    <!-- Foto matcha: bisa diklik, menuju halaman spesial.html -->
-    <a class="foto-link" href="menu.html#spesial" aria-label="Lihat menu spesial bulan ini">
-      <span class="foto-wadah"><img class="foto" src="Gambar/beranda-spesial.webp" loading="lazy" decoding="async" alt="Es matcha latte"></span>
-      <span class="catatan">Klik gambar untuk lebih banyak menu spesial bulan ini&nbsp;<span aria-hidden="true">→</span></span>
-    </a>
-  </section>
-
-
-  <div class="tengah">
-    <!-- Tombol ini membuka menu lengkap (menu.html) -->
-    <a class="tombol" href="menu.html">Lihat lebih banyak menu <span aria-hidden="true">→</span></a>
+    <footer>
+      <p class="merek">YA Coffee &amp; Cake</p>
+      <!-- GANTI jam buka -->
+      <p class="info">06.30–22.30 (Jumat istirahat 11.00–16.00)</p>
+    </footer>
   </div>
-
-  <footer>
-    <p class="merek">YA Coffee &amp; Cake</p>
-    <!-- GANTI alamat dan jam buka -->
-    <p class="info">06.30–22.30 (Jumat istirahat 11.00–16.00)</p>
-  </footer>
 
 </main>
 
@@ -674,7 +665,8 @@ var YA_MAKS_TOTAL = 15;           // jumlah maksimal semua item dalam satu pesan
     if (cart[nama] && cart[nama].h !== harga) { cart[nama].h = harga; simpan(); }
     if (li.querySelector('.ya-ctl')) return;
     var ctl = buatCtl(nama, harga);
-    if (li.querySelector('.baris')) {
+    if (li.querySelector('.kg-aksi')) li.querySelector('.kg-aksi').appendChild(ctl);
+    else if (li.querySelector('.baris')) {
       var bawah = document.createElement('div'); bawah.className = 'ya-bawah';
       var ket = li.querySelector('.ket');
       if (ket) bawah.appendChild(ket); else bawah.appendChild(document.createElement('span'));
@@ -777,7 +769,7 @@ var YA_MAKS_TOTAL = 15;           // jumlah maksimal semua item dalam satu pesan
   }
 
   /* ---------- Pesan hanya bisa saat jam buka ---------- */
-  var infoPesan = null, jendelaTab = document.querySelector('.tab-jendela');
+  var infoPesan = null, jendelaTab = document.querySelector('.tab-jendela, .kg-bawah');
   if (jendelaTab) {
     infoPesan = document.createElement('p');
     infoPesan.className = 'ya-info-pesan'; infoPesan.hidden = true;
@@ -851,6 +843,135 @@ var YA_MAKS_TOTAL = 15;           // jumlah maksimal semua item dalam satu pesan
 
 <script>
 /* ===================================================
+   KARTU MENU YANG DIGESER
+   Yang tampil: menu "Andalan" yang punya foto di HPP (paling banyak 6).
+   Kalau kurang dari 3, ditambah menu lain yang punya foto, lalu foto sementara di bawah ini.
+   =================================================== */
+// Foto sementara (nama menu di HPP, huruf kecil). Otomatis tidak dipakai begitu ada 3 menu berfoto di HPP.
+var KG_FOTO_SEMENTARA = {
+  'aren coffee': 'Foto/es-kopi-susu-gula-aren.webp',
+  'matcha latte': 'Gambar/beranda-spesial.webp',
+  'brownies fudgy · choco chip': 'Gambar/beranda-kue.webp'
+};
+(function () {
+  var rel = document.getElementById('kg-rel'), titik = document.getElementById('kg-titik');
+  var bawaan = [].slice.call(rel.children), li = [], kini = 0, tuju = 0, jalan, diam;
+  var halus = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  function rp(n) { return 'Rp' + n.toLocaleString('id-ID'); }
+  function el(tag, cls, teks) { var e = document.createElement(tag); if (cls) e.className = cls; if (teks != null) e.textContent = teks; return e; }
+
+  function atur() {
+    if (!li.length) return;
+    var tengah = rel.scrollLeft + rel.clientWidth / 2, jarak = li.length > 1 ? li[1].offsetLeft - li[0].offsetLeft : 1, dekat = Infinity;
+    li.forEach(function (x, i) {
+      var a = (x.offsetLeft + x.offsetWidth / 2 - tengah) / jarak, g = x.firstElementChild.style;
+      g.setProperty('--d', Math.min(1, Math.abs(a)).toFixed(3));
+      g.setProperty('--arah', Math.max(-1, Math.min(1, a)).toFixed(3));
+      if (Math.abs(a) < dekat) { dekat = Math.abs(a); kini = i; }
+    });
+    [].forEach.call(titik.children, function (x, i) { x.classList.toggle('on', i === kini); });
+  }
+  function ke(i) {
+    tuju = (i + li.length) % li.length;
+    var x = li[tuju]; rel.scrollTo({ left: x.offsetLeft + x.offsetWidth / 2 - rel.clientWidth / 2, behavior: halus });
+  }
+  function mulai() {
+    li = [].slice.call(rel.children); titik.innerHTML = li.map(function () { return '<i></i>'; }).join('');
+    rel.scrollLeft = 0; tuju = 0; atur();
+  }
+  rel.addEventListener('scroll', function () {
+    cancelAnimationFrame(jalan); jalan = requestAnimationFrame(atur);
+    clearTimeout(diam); diam = setTimeout(function () { tuju = kini; }, 400);
+  }, { passive: true });
+  addEventListener('resize', atur); addEventListener('load', atur);
+  document.getElementById('kg-kiri').addEventListener('click', function () { ke(tuju - 1); });
+  document.getElementById('kg-kanan').addEventListener('click', function () { ke(tuju + 1); });
+  rel.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); ke(tuju + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); ke(tuju - 1); }
+  });
+  // Kartu di pinggir: ketuk = pindah ke tengah dulu. Di HP tombolnya belum terlihat penuh, jadi tidak langsung memesan.
+  rel.addEventListener('click', function (e) {
+    var i = li.indexOf(e.target.closest('li')); if (i < 0) return;
+    if (i !== kini) {
+      if (innerWidth < 760 || !e.target.closest('a, button')) { e.preventDefault(); e.stopPropagation(); }
+      if (!e.target.closest('a') || innerWidth < 760) ke(i);
+      return;
+    }
+    if (halus === 'smooth' && e.target.closest('.ya-tambah, .ya-plus')) {
+      var f = li[i].querySelector('.kg-foto');
+      if (f && f.animate) f.animate([{ translate: '0 0' }, { translate: '0 -14px' }, { translate: '0 0' }], { duration: 300, easing: 'ease-out' });
+    }
+  }, true);
+
+  // Foto biasa (ada latarnya) dipotong bulat; foto tanpa latar tampil utuh keluar dari kartu
+  function bentukFoto(img) {
+    function cek() {
+      var penuh = true;
+      try {
+        var c = document.createElement('canvas'), w = c.width = c.height = 24, x = c.getContext('2d');
+        x.drawImage(img, 0, 0, w, w);
+        penuh = [[0, 0], [w - 1, 0], [0, w - 1], [w - 1, w - 1]].every(function (p) { return x.getImageData(p[0], p[1], 1, 1).data[3] > 200; });
+      } catch (e) {}
+      img.classList.toggle('kg-bulat', penuh);
+    }
+    if (img.complete && img.naturalWidth) cek(); else img.addEventListener('load', cek);
+  }
+  function warna(m, i) {
+    if (/matcha/i.test(m.nama)) return ['#3d5526', '#a9c27a'];
+    if (m.halaman === 'kue') return i % 2 ? ['#6d3c1b', '#dba56c'] : ['#3a2118', '#c98c58'];
+    return i % 2 ? ['#6d3c1b', '#dba56c'] : ['#9a5b25', '#e3ab6c'];
+  }
+  function kartu(m, i) {
+    var x = el('li', m.habis ? 'ya-habis' : ''), k = el('article', 'kg-kartu'), w = warna(m, i);
+    x.dataset.kgFoto = m.gambar;
+    k.style.setProperty('--warna', w[0]); k.style.setProperty('--aksen', w[1]);
+    k.appendChild(bawaan[0].querySelector('.kg-cincin').cloneNode(true));
+    var img = el('img', 'kg-foto'); img.alt = ''; img.src = m.gambar; bentukFoto(img);
+    img.addEventListener('error', function () { img.remove(); });
+    k.appendChild(img);
+    // Nama lengkap harus tetap sama dengan di HPP (dipakai saat mengirim pesanan)
+    var n = el('h2', 'nama'), bagi = m.nama.split(' · ');
+    n.appendChild(document.createTextNode(bagi.shift()));
+    if (bagi.length) { n.appendChild(el('span', 'kg-pisah', ' · ')); n.appendChild(el('small', null, bagi.join(' · '))); }
+    k.appendChild(n); k.appendChild(el('p', 'harga', rp(m.harga)));
+    if (m.ket) k.appendChild(el('p', 'ket', m.ket));
+    var aksi = el('div', 'kg-aksi');
+    if (m.habis) aksi.appendChild(el('span', 'kg-habis', 'Habis hari ini'));
+    else { var a = el('a', 'kg-lihat', 'Lihat di menu'); a.href = 'menu.html#' + m.halaman; aksi.appendChild(a); }
+    k.appendChild(aksi); x.appendChild(k);
+    return x;
+  }
+
+  window.yaKartu = function (data) {
+    var pilih = [];
+    function ambil(daftar, batas) { daftar.forEach(function (m) { if (pilih.length < batas && pilih.indexOf(m) < 0) pilih.push(m); }); }
+    data.forEach(function (m) { m.gambar = m.foto ? (/^https?:\/\//.test(m.foto) ? m.foto : 'Foto/' + m.foto) : ''; });
+    ambil(data.filter(function (m) { return m.andalan && m.gambar; }), 6);
+    ambil(data.filter(function (m) { return m.gambar; }), 3);
+    ambil(data.filter(function (m) { if (m.gambar) return false; m.gambar = KG_FOTO_SEMENTARA[m.nama.toLowerCase()] || ''; return !!m.gambar; }), 3);
+    rel.innerHTML = '';
+    pilih.forEach(function (m, i) { rel.appendChild(kartu(m, i)); });
+    bawaan.forEach(function (x) {
+      var milik = data.filter(function (m) { return m.halaman === x.dataset.kgKategori; });
+      if (rel.children.length >= 4 || !milik.length || pilih.some(function (m) { return m.gambar === x.dataset.kgFoto; })) return;
+      x.querySelector('.kg-ket').textContent = milik.length + ' pilihan, mulai ' + rp(Math.min.apply(null, milik.map(function (m) { return m.harga; })));
+      if (pilih.length) x.firstElementChild.style.setProperty('--warna', x.dataset.kgKategori === 'kopi' ? '#6d3c1b' : x.firstElementChild.style.getPropertyValue('--warna'));
+      rel.appendChild(x);
+    });
+    document.querySelectorAll('[data-kg-mulai]').forEach(function (s) {
+      var h = data.filter(function (m) { return m.halaman === s.dataset.kgMulai; }).map(function (m) { return m.harga; });
+      s.closest('li').hidden = !h.length;
+      if (h.length) s.textContent = 'mulai ' + rp(Math.min.apply(null, h));
+    });
+    mulai();
+  };
+  mulai();
+})();
+</script>
+
+<script>
+/* ===================================================
    MENU DARI GOOGLE SHEETS
    Tempel tautan CSV dari "Publikasikan ke web" di antara tanda kutip.
    Kalau kosong atau gagal dimuat, menu yang tertulis di file ini yang tampil.
@@ -863,14 +984,8 @@ var YA_SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsOLSZKUcKFPdyY
   if (sapa) {
     var jam = new Date().getHours();
     try { jam = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Makassar', hour: '2-digit', hourCycle: 'h23' }).format(new Date()); } catch (e) {}
-    var isi =
-      jam >= 4 && jam < 11 ? ['Selamat pagi', 'Kopi pertama hari ini?'] :
-      jam >= 11 && jam < 15 ? ['Selamat siang', 'Butuh yang dingin-dingin?'] :
-      jam >= 15 && jam < 18 ? ['Selamat sore', 'Saatnya ngopi dan ngemil.'] :
-                              ['Selamat malam', 'Masih sempat secangkir lagi.'];
-    sapa.innerHTML = '<span class="sapa-skrip"></span><span class="sapa-teks"></span>';
-    sapa.firstChild.textContent = isi[0];
-    sapa.lastChild.textContent = isi[1];
+    var waktu = jam >= 4 && jam < 11 ? 'pagi ini' : jam >= 11 && jam < 15 ? 'siang ini' : jam >= 15 && jam < 18 ? 'sore ini' : 'malam ini';
+    sapa.textContent = 'Mau ngopi apa ' + waktu + '?';
   }
 
   if (!YA_SHEET) return;
@@ -910,12 +1025,12 @@ var YA_SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsOLSZKUcKFPdyY
     var kepala = b[0].map(function (h) { return h.trim().toLowerCase(); });
     function idx(n) { return kepala.indexOf(n); }
     var iH = idx('halaman'), iK = idx('kategori'), iN = idx('nama'), iP = idx('harga'),
-        iKet = idx('keterangan'), iA = idx('andalan'), iX = idx('habis');
+        iKet = idx('keterangan'), iA = idx('andalan'), iX = idx('habis'), iF = idx('foto');
     return b.slice(1).map(function (r) {
       return {
         halaman: halamanDari(r[iH]), kategori: (r[iK] || '').trim(), nama: (r[iN] || '').trim(),
         harga: parseInt((r[iP] || '').replace(/\D/g, ''), 10) || 0, ket: (r[iKet] || '').trim(),
-        andalan: ya(r[iA]), habis: ya(r[iX])
+        andalan: ya(r[iA]), habis: ya(r[iX]), foto: iF < 0 ? '' : (r[iF] || '').trim()
       };
     }).filter(function (m) { return m.halaman === 'status' ? !!m.nama : (m.nama && m.harga); });
   }
@@ -1002,6 +1117,7 @@ var YA_SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsOLSZKUcKFPdyY
       var lama = sec.querySelector('.habis'); if (lama) lama.remove();
       if (m.habis && h) h.insertAdjacentElement('afterend', el('p', 'habis', 'Habis hari ini'));
     });
+    if (window.yaKartu) window.yaKartu(data);
     if (window.yaPasang) window.yaPasang();
   }
 
