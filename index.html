@@ -928,7 +928,11 @@ var KG_FOTO_SEMENTARA = {
     k.style.setProperty('--warna', w[0]); k.style.setProperty('--aksen', w[1]);
     k.appendChild(bawaan[0].querySelector('.kg-cincin').cloneNode(true));
     var img = el('img', 'kg-foto'); img.alt = ''; img.src = m.gambar; bentukFoto(img);
-    img.addEventListener('error', function () { img.remove(); });
+    // Foto dari HPP belum ada di GitHub: pakai foto sementara dulu, supaya kartu tidak kosong
+    img.addEventListener('error', function () {
+      var cadangan = KG_FOTO_SEMENTARA[m.nama.toLowerCase()];
+      if (cadangan && m.gambar !== cadangan) { m.gambar = cadangan; img.src = cadangan; bentukFoto(img); } else img.remove();
+    });
     k.appendChild(img);
     // Nama lengkap harus tetap sama dengan di HPP (dipakai saat mengirim pesanan)
     var n = el('h2', 'nama'), bagi = m.nama.split(' · ');
