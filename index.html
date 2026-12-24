@@ -325,15 +325,11 @@
 .depan { --kg-lebar: min(268px, 72vw); line-height: 1.5; }
 .kg-isi { max-width: 1040px; margin: 0 auto; padding: 0 1.1rem; }
 .depan main { padding: max(1rem, env(safe-area-inset-top, 0px)) 0 2.5rem; }
-.kg-kepala { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.kg-kepala { display: flex; align-items: center; gap: 0.75rem; }
 .kg-kepala .logo-link { margin: 0; flex-shrink: 0; }
-.kg-kepala .logo { width: 76px; margin: 0; }
-.depan #ya-status { margin: 0; font-size: 0.86rem; font-weight: 500; padding: 0.45rem 0.85rem; white-space: normal; border-radius: 18px; color: var(--tinta); }
-.depan h1#ya-sapa {
-  background: none; border-radius: 0; color: var(--tinta); text-align: left;
-  padding-top: 0; padding-bottom: 0; margin: 0.6rem auto 0;
-  font: italic 600 clamp(1.95rem, 9vw, 3.1rem)/1.1 var(--serif); text-wrap: balance;
-}
+.kg-kepala .logo { width: 56px; margin: 0; }
+.depan #ya-status { margin: 2px 0 0; font-size: 0.88rem; font-weight: 500; padding: 0; white-space: normal; border: 0; border-radius: 0; background: none; color: var(--tinta); }
+.depan h1#ya-sapa { background: none; border-radius: 0; color: var(--tinta); text-align: left; padding: 0; margin: 0; font: 700 clamp(1.18rem, 5.6vw, 1.4rem)/1.15 var(--serif); letter-spacing: 0; text-wrap: balance; }
 .depan main ul { margin: 0; padding: 0; list-style: none; }
 .depan main ul.kg-rel {
   position: relative; display: flex; flex-direction: row; gap: 14px;
@@ -395,27 +391,57 @@
 .kg-titik i { width: 8px; height: 8px; border-radius: 999px; background: #cdb9a1; }
 .kg-titik i.on { width: 24px; background: var(--karamel); }
 .depan .ya-info-pesan { margin-top: 1.4rem; font-size: 0.95rem; }
-.kg-bagian { margin-top: 2.25rem; }
-.depan main .kg-bagian h2 { display: block; margin: 0 0 0.4rem; font: 700 1.45rem/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--tinta); }
-.depan main .kg-bagian h2::after { display: none; }
-.depan main ul.kg-kategori { display: block; border-top: 1px solid var(--garis); }
-.depan main .kg-kategori li { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-.kg-kategori a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 60px; border-bottom: 1px solid var(--garis); color: inherit; text-decoration: none; font-weight: 500; font-size: 1.08rem; }
+/* Kategori bulat */
+.depan main ul.kg-kategori { display: flex; flex-direction: row; justify-content: center; gap: 0; margin: 0 auto; padding: 1rem 0.5rem 0; }
+.depan main .kg-kategori li { flex: 1 1 0; max-width: 132px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: center; }
+.kg-kategori a { display: block; border-radius: 16px; color: var(--tinta); text-decoration: none; font-weight: 500; font-size: 0.95rem; line-height: 1.3; }
 .kg-kategori a:hover { color: var(--karamel); }
-.kg-kategori span { color: #6f5b4a; font-size: 0.9rem; font-weight: 400; font-variant-numeric: tabular-nums; }
-.kg-temui { display: grid; gap: 1.25rem; align-content: start; }
-.kg-temui p { margin: 0; color: #6f5b4a; }
-.kg-temui a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--karamel); }
+.kg-kategori i { display: block; width: 82px; height: 82px; margin: 5px auto 9px; border-radius: 50%; overflow: hidden; background: var(--warna); box-shadow: 0 0 0 3px var(--latar), 0 0 0 5px #c98c58; }
+.kg-kategori img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 7px; }
+.kg-kategori img.penuh { object-fit: cover; padding: 0; }
+.kg-kategori span { display: block; min-height: 1.3em; color: #6f5b4a; font-size: 0.82rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+/* Kaki: ikon media sosial (lokasi & WhatsApp sudah ada di tombol bawah) */
+.depan main footer { display: flex; justify-content: center; margin: 1.5rem 0 0; padding: 0; border: 0; }
+.depan .yo-sosmed { flex-basis: auto; justify-content: center; margin: 0; gap: 0.75rem; }
+.depan .yo-sosmed a:not(.yo-ulasan) { width: 46px; height: 46px; }
+.depan .yo-sosmed a[href*="wa.me"], .depan .yo-sosmed a[href*="maps"] { display: none; }
+/* Tombol tetap di bawah layar (di laptop pindah ke kanan atas) */
+.kg-nav { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px)); border-radius: 22px 22px 0 0; background: var(--gelap); }
+.kg-nav a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 52px; color: #d2bfa8; text-decoration: none; font-size: 0.8rem; font-weight: 500; }
+.kg-nav a[aria-current], .kg-nav a:hover { color: #f0bd82; }
+.kg-nav a:focus-visible { outline: 3px solid #f0bd82; outline-offset: -4px; border-radius: 14px; }
+.kg-nav svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.depan main { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+body.depan.ya-ada { padding-bottom: 72px; }
+body.depan.ya-tutup-pesan.ya-ada { padding-bottom: 0; }
+.depan #ya-bar { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+.depan .yo-chip { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+.depan.ya-ada:not(.ya-tutup-pesan) .yo-chip { bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 759px) { .kg-kategori:not(:has(li[hidden])) i { width: 62px; height: 62px; } .kg-kategori:not(:has(li[hidden])) a { font-size: 0.86rem; } .kg-kendali button { display: none; } .kg-kendali { padding: 4px 0; } }
 @media (min-width: 760px) {
   .depan { --kg-lebar: 310px; }
-  .kg-kepala .logo { width: 92px; }
-  .depan h1#ya-sapa { text-align: center; margin-top: 0; }
+  .kg-kepala { gap: 1.1rem; padding-right: 420px; }
+  .kg-kepala .logo { width: 84px; }
+  .depan h1#ya-sapa { font-size: 1.75rem; }
+  .depan #ya-status { font-size: 0.95rem; }
+  .depan main ul.kg-kategori { gap: 1.5rem; padding-top: 1.6rem; }
+  .depan main .kg-kategori li { max-width: 150px; }
+  .kg-kategori i { width: 108px; height: 108px; }
+  .kg-kategori a { font-size: 1.05rem; }
+  .kg-kategori span { font-size: 0.9rem; }
+  .kg-nav { position: absolute; top: 34px; bottom: auto; left: auto; right: max(1.1rem, calc(50vw - 520px + 1.1rem)); display: flex; gap: 4px; padding: 0; background: none; border-radius: 0; }
+  .kg-nav a { min-height: 44px; padding: 0 14px; font-size: 1rem; color: var(--tinta); }
+  .kg-nav a[aria-current], .kg-nav a:hover { color: var(--karamel); }
+  .kg-nav a:focus-visible { outline-color: var(--karamel); }
+  .kg-nav svg { display: none; }
+  .depan main { padding-bottom: 2.5rem; }
+  body.depan.ya-ada { padding-bottom: 96px; }
+  .depan #ya-bar { bottom: 1rem; }
   .depan main ul.kg-rel { gap: 26px; padding-top: 92px; }
   .kg-kartu { height: 384px; padding: 22px; }
   .kg-cincin { width: 256px; height: 256px; }
   .kg-foto { width: 266px; height: 308px; }
   .kg-foto.kg-bulat { top: -12px; width: 228px; height: 228px; }
-  .kg-bawah { display: grid; grid-template-columns: 1.2fr 1fr; column-gap: 3.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .kg-kartu { --arah: 0 !important; } }
 </style>
@@ -426,9 +452,19 @@
 
   <div class="kg-isi kg-kepala">
     <a class="logo-link" href="index.html" aria-label="Ke halaman utama"><img class="logo" src="Gambar/logo.webp" alt="Logo YA Coffee &amp; Cake"></a>
-    <p id="ya-status"></p>
+    <div>
+      <h1 id="ya-sapa">Mau ngopi apa hari ini?</h1>
+      <p id="ya-status"></p>
+    </div>
   </div>
-  <h1 class="kg-isi" id="ya-sapa">Mau ngopi apa hari ini?</h1>
+
+  <!-- Kategori. Harga "mulai" diisi otomatis dari HPP; Spesial muncul sendiri kalau ada menunya. -->
+  <ul class="kg-isi kg-kategori" aria-label="Kategori menu">
+    <li><a href="menu.html#kopi"><i style="--warna:#6d3c1b"><img src="Gambar/beranda-kopi.webp" alt=""></i>Kopi <span data-kg-mulai="kopi"></span></a></li>
+    <li><a href="menu.html#lainnya"><i style="--warna:#3d5526"><img src="Gambar/beranda-spesial.webp" alt=""></i>Non Coffee <span data-kg-mulai="lainnya"></span></a></li>
+    <li><a href="menu.html#kue"><i style="--warna:#3a2118"><img class="penuh" src="Gambar/beranda-kue.webp" alt=""></i>Kue &amp; Roti <span data-kg-mulai="kue"></span></a></li>
+    <li hidden><a href="menu.html#spesial"><i style="--warna:#fffdf9"><img src="Gambar/logo.webp" alt=""></i>Spesial <span data-kg-mulai="spesial"></span></a></li>
+  </ul>
 
   <!--
     KARTU MENU ANDALAN (digeser).
@@ -464,39 +500,19 @@
   </section>
 
   <div class="kg-isi">
-    <div class="kg-bawah">
-      <section class="kg-bagian">
-        <h2>Semua menu</h2>
-        <!-- Harga "mulai" diisi otomatis dari HPP -->
-        <ul class="kg-kategori">
-          <li><a href="menu.html#kopi">Kopi <span data-kg-mulai="kopi"></span></a></li>
-          <li><a href="menu.html#lainnya">Non Coffee <span data-kg-mulai="lainnya"></span></a></li>
-          <li><a href="menu.html#kue">Kue &amp; Roti <span data-kg-mulai="kue"></span></a></li>
-          <li hidden><a href="menu.html#spesial">Spesial bulan ini <span data-kg-mulai="spesial"></span></a></li>
-        </ul>
-      </section>
-      <section class="kg-bagian kg-temui">
-        <div>
-          <h2>Jl. Tanjung Dako, Palu</h2>
-          <p>Depan gilingan daging</p>
-          <a href="https://maps.app.goo.gl/dekxzZD5N3fKKTtY6" target="_blank" rel="noopener">Buka di Google Maps</a>
-        </div>
-        <div>
-          <h2>Pesan kue untuk acara</h2>
-          <p>Tanya harga dan waktu pengambilan lewat WhatsApp.</p>
-          <a href="https://wa.me/6285186171117" target="_blank" rel="noopener">0851-8617-1117</a>
-        </div>
-      </section>
-    </div>
-
-    <footer>
-      <p class="merek">YA Coffee &amp; Cake</p>
-      <!-- GANTI jam buka -->
-      <p class="info">06.30–22.30 (Jumat istirahat 11.00–16.00)</p>
-    </footer>
+    <!-- Ikon media sosial dipasang otomatis oleh pesan-online.js -->
+    <footer class="kg-kaki"></footer>
   </div>
 
 </main>
+
+<!-- Tombol tetap di bawah layar -->
+<nav class="kg-nav" aria-label="Menu utama">
+  <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Beranda</a>
+  <a href="menu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.500 2.500 0 0 1 0 5H17M9 3v3M13 3v3"/></svg>Menu</a>
+  <a href="https://maps.app.goo.gl/dekxzZD5N3fKKTtY6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.600"/></svg>Lokasi</a>
+  <a href="https://wa.me/6285186171117" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-3.900A8 8 0 1 1 8 19z"/></svg>WhatsApp</a>
+</nav>
 
 <!-- Tombol pesanan (muncul setelah pelanggan menambah menu) -->
 <button id="ya-bar" type="button" hidden></button>
@@ -769,7 +785,7 @@ var YA_MAKS_TOTAL = 15;           // jumlah maksimal semua item dalam satu pesan
   }
 
   /* ---------- Pesan hanya bisa saat jam buka ---------- */
-  var infoPesan = null, jendelaTab = document.querySelector('.tab-jendela, .kg-bawah');
+  var infoPesan = null, jendelaTab = document.querySelector('.tab-jendela, .kg-kaki');
   if (jendelaTab) {
     infoPesan = document.createElement('p');
     infoPesan.className = 'ya-info-pesan'; infoPesan.hidden = true;
