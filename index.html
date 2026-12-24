@@ -315,21 +315,18 @@
   .item-kue .foto-wadah { overflow: hidden; background: #3a2a22; }
   @media (hover: hover) { .item-kue .foto-link:hover .foto { transform: scale(1.06); filter: none; } }
 </style>
-<script src="pesan-online.js"></script>
-<link rel="stylesheet" href="desain.css">
+<script src="pesan-online.js?v=20261224"></script>
+<link rel="stylesheet" href="desain.css?v=20261224">
+<!-- Tampilkan halaman setelah isinya siap, supaya gerakan pindah halaman mulus -->
+<link rel="expect" href="#ya-akhir" blocking="render">
+<link rel="prefetch" href="menu.html">
 <style>
 /* =====================================================================
    HALAMAN DEPAN: kartu menu yang digeser
    Lingkaran terputus di belakang foto = bentuk lingkaran di logo.
    ===================================================================== */
 .depan { --kg-lebar: min(268px, 72vw); line-height: 1.5; }
-.kg-isi { max-width: 1040px; margin: 0 auto; padding: 0 1.1rem; }
 .depan main { padding: max(1rem, env(safe-area-inset-top, 0px)) 0 2.5rem; }
-.kg-kepala { display: flex; align-items: center; gap: 0.75rem; }
-.kg-kepala .logo-link { margin: 0; flex-shrink: 0; }
-.kg-kepala .logo { width: 56px; margin: 0; }
-.depan #ya-status { margin: 2px 0 0; font-size: 0.88rem; font-weight: 500; padding: 0; white-space: normal; border: 0; border-radius: 0; background: none; color: var(--tinta); }
-.depan h1#ya-sapa { background: none; border-radius: 0; color: var(--tinta); text-align: left; padding: 0; margin: 0; font: 700 clamp(1.18rem, 5.6vw, 1.4rem)/1.15 var(--serif); letter-spacing: 0; text-wrap: balance; }
 .depan main ul { margin: 0; padding: 0; list-style: none; }
 .depan main ul.kg-rel {
   position: relative; display: flex; flex-direction: row; gap: 14px;
@@ -396,33 +393,11 @@
 .depan .yo-sosmed { flex-basis: auto; justify-content: center; margin: 0; gap: 0.75rem; }
 .depan .yo-sosmed a:not(.yo-ulasan) { width: 46px; height: 46px; }
 .depan .yo-sosmed a[href*="wa.me"], .depan .yo-sosmed a[href*="maps"] { display: none; }
-/* Tombol tetap di bawah layar (di laptop pindah ke kanan atas) */
-.kg-nav { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px)); border-radius: 22px 22px 0 0; background: var(--gelap); }
-.kg-nav a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 52px; color: #d2bfa8; text-decoration: none; font-size: 0.8rem; font-weight: 500; }
-.kg-nav a[aria-current], .kg-nav a:hover { color: #f0bd82; }
-.kg-nav a:focus-visible { outline: 3px solid #f0bd82; outline-offset: -4px; border-radius: 14px; }
-.kg-nav svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .depan main { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
-body.depan.ya-ada { padding-bottom: 72px; }
-body.depan.ya-tutup-pesan.ya-ada { padding-bottom: 0; }
-.depan #ya-bar { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-.depan .yo-chip { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
-.depan.ya-ada:not(.ya-tutup-pesan) .yo-chip { bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 759px) { .kg-kendali button { display: none; } .kg-kendali { padding: 4px 0; } }
 @media (min-width: 760px) {
   .depan { --kg-lebar: 310px; }
-  .kg-kepala { gap: 1.1rem; padding-right: 420px; }
-  .kg-kepala .logo { width: 84px; }
-  .depan h1#ya-sapa { font-size: 1.75rem; }
-  .depan #ya-status { font-size: 0.95rem; }
-  .kg-nav { position: absolute; top: 34px; bottom: auto; left: auto; right: max(1.1rem, calc(50vw - 520px + 1.1rem)); display: flex; gap: 4px; padding: 0; background: none; border-radius: 0; }
-  .kg-nav a { min-height: 44px; padding: 0 14px; font-size: 1rem; color: var(--tinta); }
-  .kg-nav a[aria-current], .kg-nav a:hover { color: var(--karamel); }
-  .kg-nav a:focus-visible { outline-color: var(--karamel); }
-  .kg-nav svg { display: none; }
   .depan main { padding-bottom: 2.5rem; }
-  body.depan.ya-ada { padding-bottom: 96px; }
-  .depan #ya-bar { bottom: 1rem; }
   .depan main ul.kg-rel { gap: 26px; padding-top: 124px; }
   .kg-kartu { height: 384px; padding: 22px; }
   .kg-cincin { width: 256px; height: 256px; }
@@ -432,7 +407,7 @@ body.depan.ya-tutup-pesan.ya-ada { padding-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .kg-kartu { --arah: 0 !important; } }
 </style>
 </head>
-<body class="depan">
+<body class="depan ya-rangka">
 
 <main>
 
@@ -832,6 +807,12 @@ var YA_MAKS_TOTAL = 15;           // jumlah maksimal semua item dalam satu pesan
   });
 
   gambarUlang();
+  // Kembali lewat tombol "back": baca ulang pesanan yang mungkin ditambah di halaman lain
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    try { cart = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (err) {}
+    gambarUlang();
+  });
 })();
 </script>
 
@@ -863,6 +844,7 @@ var KG_FOTO_SEMENTARA = {
       g.setProperty('--arah', Math.max(-1, Math.min(1, a)).toFixed(3));
       if (Math.abs(a) < dekat) { dekat = Math.abs(a); kini = i; }
     });
+    li.forEach(function (x, i) { x.firstElementChild.classList.toggle('kg-kini', i === kini); });
     [].forEach.call(titik.children, function (x, i) { x.classList.toggle('on', i === kini); });
   }
   function ke(i) {
@@ -871,8 +853,22 @@ var KG_FOTO_SEMENTARA = {
   }
   function mulai() {
     li = [].slice.call(rel.children); titik.innerHTML = li.map(function () { return '<i></i>'; }).join('');
-    rel.scrollLeft = 0; tuju = 0; atur();
+    // Kembali dari halaman menu: lanjut di kartu yang tadi dilihat
+    var a = null; try { a = JSON.parse(sessionStorage.getItem('yaKartuAktif')); } catch (e) {}
+    tuju = 0; li.forEach(function (x, i) { if (a && a.id === idKartu(x)) tuju = i; });
+    var y = li[tuju]; rel.scrollLeft = tuju ? y.offsetLeft + y.offsetWidth / 2 - rel.clientWidth / 2 : 0;
+    atur();
+    document.documentElement.style.setProperty('--ya-w', li[tuju].firstElementChild.style.getPropertyValue('--warna'));
   }
+  function idKartu(x) { return x.dataset.kgNama || x.dataset.kgKategori; }
+  // Ingat kartu yang sedang dilihat, untuk spanduk di halaman menu
+  function ingat() {
+    if (!li[kini] || document.documentElement.classList.contains('yo-muat')) return;
+    var x = li[kini], f = x.querySelector('.kg-foto');
+    try { sessionStorage.setItem('yaKartuAktif', JSON.stringify({ id: idKartu(x), warna: x.firstElementChild.style.getPropertyValue('--warna').trim(), foto: f ? f.getAttribute('src') : '', bulat: !!f && f.classList.contains('kg-bulat'), halaman: x.dataset.kgKategori })); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest('a[href^="menu.html"]')) { atur(); ingat(); } });
+  addEventListener('pagehide', ingat);
   rel.addEventListener('scroll', function () {
     cancelAnimationFrame(jalan); jalan = requestAnimationFrame(atur);
     clearTimeout(diam); diam = setTimeout(function () { tuju = kini; }, 400);
@@ -918,7 +914,7 @@ var KG_FOTO_SEMENTARA = {
   }
   function kartu(m, i) {
     var x = el('li', m.habis ? 'ya-habis' : ''), k = el('article', 'kg-kartu'), w = warna(m, i);
-    x.dataset.kgFoto = m.gambar;
+    x.dataset.kgFoto = m.gambar; x.dataset.kgNama = m.nama; x.dataset.kgKategori = m.halaman;
     k.style.setProperty('--warna', w[0]); k.style.setProperty('--aksen', w[1]);
     k.appendChild(bawaan[0].querySelector('.kg-cincin').cloneNode(true));
     var img = el('img', 'kg-foto'); img.alt = ''; img.src = m.gambar; bentukFoto(img);
@@ -942,6 +938,7 @@ var KG_FOTO_SEMENTARA = {
   }
 
   window.yaKartu = function (data) {
+    if (li.length && li[0].dataset.kgNama) ingat();   // menu diperbarui: tetap di kartu yang sama
     var pilih = [];
     function ambil(daftar, batas) { daftar.forEach(function (m) { if (pilih.length < batas && pilih.indexOf(m) < 0) pilih.push(m); }); }
     data.forEach(function (m) { m.gambar = m.foto ? (/^https?:\/\//.test(m.foto) ? m.foto : 'Foto/' + m.foto) : ''; });
@@ -1116,7 +1113,10 @@ var YA_SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsOLSZKUcKFPdyY
 
   var url = YA_SHEET + (YA_SHEET.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
   (window.yaMenuHPP ? window.yaMenuHPP().catch(function () { return fetch(url).then(function (r) { if (!r.ok) throw r; return r.text(); }); }) : fetch(url).then(function (r) { if (!r.ok) throw r; return r.text(); }))
-    .then(function (t) {
+    .then(tampilkan)
+    .catch(function () { /* gagal: menu bawaan tetap tampil */ });
+
+  function tampilkan(t) {
       var d = ambilData(t);
       var menu = d.filter(function (m) { return m.halaman !== 'status'; });
       if (menu.length) susunMenu(menu);
@@ -1127,9 +1127,11 @@ var YA_SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsOLSZKUcKFPdyY
         if (n.indexOf('tutup') >= 0 && window.yaTutupSementara) window.yaTutupSementara(st.ket);
         else if (n.indexOf('pesan') >= 0 && window.yaPesanOnline) window.yaPesanOnline(false, st.ket);
       });
-    })
-    .catch(function () { /* gagal: menu bawaan tetap tampil */ });
+      if (window.yaMenuSelesai) window.yaMenuSelesai();
+  }
+  window.yaMenuBaru = tampilkan;   // dipanggil pesan-online.js kalau menu di HPP berubah
 })();
 </script>
+<div id="ya-akhir" hidden></div>
 </body>
 </html>

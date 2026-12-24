@@ -21,8 +21,7 @@
 body, .ya-panel, button, input, select, textarea { font-family: var(--sans); }
 body { background: var(--latar); color: var(--tinta); }
 /* Judul "Menu" dan sapaan: Playfair miring (menggantikan huruf tulisan tangan) */
-.kepala-menu h1, h1 { font-family: var(--serif); font-style: italic; font-weight: 600; letter-spacing: -0.01em; }
-.kepala-menu h1 { font-size: 2.9rem; }
+h1 { font-family: var(--serif); font-style: italic; font-weight: 600; letter-spacing: -0.01em; }
 .sapa-skrip { font-family: var(--serif) !important; font-style: italic; font-weight: 600; }
 .merek, footer .info, .harga, .sub-menu { font-family: var(--serif); }
 .sub-menu { font-style: italic; }
@@ -84,14 +83,16 @@ main .habis { background: #f8dcd7; color: #8f2d22; }
 /* ---------- Status buka & alamat ---------- */
 #ya-status, .ya-peta { background: var(--kartu); border: 1px solid var(--garis); }
 
-/* ---------- Banner sapaan (dibuat oleh pesan-online.js di halaman menu) ---------- */
+/* ---------- Spanduk di halaman menu (diisi oleh pesan-online.js: warna & foto kartu yang tadi dilihat di beranda) ---------- */
 .yo-hero {
-  background: var(--karamel); color: var(--krem); border-radius: 20px;
-  padding: 1rem 1.1rem; margin: 0 0 1.6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 0.75rem;
+  position: relative; box-sizing: border-box; min-height: 104px; margin: 0.9rem 0 1.2rem; padding: 0.8rem 122px 0.8rem 1.1rem;
+  display: flex; align-items: center; border-radius: 20px; background: var(--ya-w, var(--karamel)); color: var(--krem);
 }
-.yo-hero .yo-salam { font-size: 0.8rem; opacity: 0.85; }
-.yo-hero .yo-ajak { font-family: var(--serif, Georgia, serif); font-size: 1.45rem; font-weight: 700; line-height: 1.15; margin: 0.1rem 0 0; }
-.yo-hero .yo-pil { flex-shrink: 0; background: var(--krem); color: var(--karamel-tua); border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+.yo-hero .yo-salam { font-size: 0.85rem; }
+.yo-hero .yo-ajak { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; line-height: 1.18; margin: 0.1rem 0 0; text-wrap: balance; }
+.yo-hero img { position: absolute; right: 16px; bottom: 5px; width: 94px; height: 108px; object-fit: contain; object-position: 50% 100%; }
+.yo-hero img.kg-bulat { bottom: 9px; width: 86px; height: 86px; border-radius: 50%; object-fit: cover; object-position: 50% 50%; }
+.yo-hero img[src$="beranda-spesial.webp"] { clip-path: polygon(0 0, 100% 0, 100% 40%, 78% 91%, 77% 100%, 0 100%); }
 
 /* ---------- Halaman depan ---------- */
 #ya-sapa {
@@ -142,3 +143,73 @@ main .habis { background: #f8dcd7; color: #8f2d22; }
 
 /* ---------- Kaki halaman ---------- */
 footer { border-top: 1px solid var(--garis); padding-top: 1.1rem; }
+
+/* =====================================================================
+   RANGKA BERSAMA (beranda + menu): bagian atas dan tombol bawah sama persis,
+   supaya tetap di tempat saat pindah halaman.
+   ===================================================================== */
+.kg-isi { max-width: 1040px; margin: 0 auto; padding: 0 1.1rem; }
+.kg-kepala { display: flex; align-items: center; gap: 0.75rem; }
+.ya-rangka .kg-kepala .logo-link { margin: 0; flex-shrink: 0; }
+.ya-rangka .kg-kepala .logo { width: 56px; margin: 0; }
+.ya-rangka #ya-status { margin: 2px 0 0; font-size: 0.88rem; font-weight: 500; padding: 0; white-space: normal; border: 0; border-radius: 0; background: none; color: var(--tinta); }
+.ya-rangka .kg-kepala h1, .ya-rangka .kg-kepala #ya-sapa { background: none; border-radius: 0; color: var(--tinta); text-align: left; padding: 0; margin: 0; font: 700 clamp(1.18rem, 5.6vw, 1.4rem)/1.15 var(--serif); letter-spacing: 0; text-wrap: balance; }
+/* Tombol tetap di bawah layar (di laptop pindah ke kanan atas) */
+.kg-nav { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px)); border-radius: 22px 22px 0 0; background: var(--gelap); }
+.kg-nav a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 52px; color: #d2bfa8; text-decoration: none; font-size: 0.8rem; font-weight: 500; }
+.kg-nav a[aria-current], .kg-nav a:hover { color: #f0bd82; }
+.kg-nav a:focus-visible { outline: 3px solid #f0bd82; outline-offset: -4px; border-radius: 14px; }
+.kg-nav svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ya-rangka .menu-tab { padding-top: 0; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+.ya-rangka > .kg-kepala { margin-top: max(1rem, env(safe-area-inset-top, 0px)); }
+body.ya-rangka.ya-ada { padding-bottom: 72px; }
+body.ya-rangka.ya-tutup-pesan.ya-ada { padding-bottom: 0; }
+.ya-rangka #ya-bar { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+.ya-rangka .yo-chip { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+.ya-rangka.ya-ada:not(.ya-tutup-pesan) .yo-chip { bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 760px) {
+  .kg-kepala { gap: 1.1rem; padding-right: 420px; }
+  .ya-rangka .kg-kepala .logo { width: 84px; }
+  .ya-rangka .kg-kepala h1, .ya-rangka .kg-kepala #ya-sapa { font-size: 1.75rem; }
+  .ya-rangka #ya-status { font-size: 0.95rem; }
+  .kg-nav { position: absolute; top: 34px; bottom: auto; left: auto; right: max(1.1rem, calc(50vw - 520px + 1.1rem)); display: flex; gap: 4px; padding: 0; background: none; border-radius: 0; }
+  .kg-nav a { min-height: 44px; padding: 0 14px; font-size: 1rem; color: var(--tinta); }
+  .kg-nav a[aria-current], .kg-nav a:hover { color: var(--karamel); }
+  .kg-nav a:focus-visible { outline-color: var(--karamel); }
+  .kg-nav svg { display: none; }
+  .ya-rangka .menu-tab { padding-bottom: 2.5rem; }
+  body.ya-rangka.ya-ada { padding-bottom: 96px; }
+  .ya-rangka #ya-bar { bottom: 1rem; }
+}
+
+/* =====================================================================
+   PINDAH HALAMAN "kartu menyatu"
+   Kartu yang sedang dilihat di beranda berubah menjadi spanduk di halaman menu, dan sebaliknya.
+   Browser lama yang belum mendukung: halaman berpindah biasa.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.ya-rangka .kg-kepala { view-transition-name: ya-kepala; }
+.ya-rangka .kg-nav { view-transition-name: ya-nav; }
+.ya-rangka #ya-bar { view-transition-name: ya-bar; }
+.yo-hero, .kg-kartu.kg-kini { view-transition-name: ya-kartu; }
+.yo-hero img, .kg-kini .kg-foto { view-transition-name: ya-foto; }
+::view-transition { background: var(--latar); }
+::view-transition-group(*) { animation-duration: 0.46s; animation-timing-function: cubic-bezier(0.3, 0.9, 0.25, 1); }
+::view-transition-old(root) { animation: ya-vt-hilang 0.13s ease-out both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: ya-vt-muncul 0.24s ease-out 0.13s both; mix-blend-mode: normal; }
+::view-transition-old(ya-kepala), ::view-transition-new(ya-kepala), ::view-transition-old(ya-nav), ::view-transition-new(ya-nav) { animation-duration: 0.22s; }
+::view-transition-group(ya-kartu) { background: var(--ya-w, #9a5b25); border-radius: 22px; }
+::view-transition-old(ya-kartu), ::view-transition-new(ya-kartu) { height: 100%; object-fit: none; overflow: clip; mix-blend-mode: normal; }
+::view-transition-old(ya-kartu) { object-position: 50% 100%; animation: ya-vt-hilang 0.11s ease-out both; }
+::view-transition-new(ya-kartu) { object-position: 50% 100%; animation: ya-vt-muncul 0.16s ease-out 0.3s both; }
+::view-transition-old(ya-foto) { animation: none; opacity: 0; }
+::view-transition-new(ya-foto) { animation: none; }
+::view-transition-old(ya-foto), ::view-transition-new(ya-foto) { height: 100%; object-fit: contain; object-position: 50% 100%; }
+@keyframes ya-vt-hilang { to { opacity: 0; } }
+@keyframes ya-vt-muncul { from { opacity: 0; } }
+@keyframes ya-vt-naik { from { opacity: 0; transform: translateY(26px); } }
+/* Laptop: ruang scrollbar selalu ada, supaya logo tidak bergeser saat pindah halaman */
+@media (min-width: 760px) { html { scrollbar-gutter: stable; } }
+/* HP sangat kecil: tulisan tab tidak berdempetan */
+@media (max-width: 359px) { .tab-bar button { font-size: 0.74rem; padding-left: 0; padding-right: 0; } #ya-bar { font-size: 0.86rem; padding-left: 1rem; padding-right: 1rem; } }
+#ya-bar, .yo-chip { white-space: nowrap; }

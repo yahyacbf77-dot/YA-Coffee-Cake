@@ -86,35 +86,60 @@ var YA_ULASAN = '';
       throw e;
     });
   }
+  /* Menu terakhir diingat selama tab terbuka (paling lama 10 menit), supaya pindah halaman tidak menunggu internet.
+     Tampil dulu dari ingatan, lalu selalu dicek ulang ke HPP dan diganti kalau ada yang berubah. */
+  var SS_MENU = 'yaMenuSimpan', adaHalaman = {};
+  function ambilSimpanan() {
+    try { var s = JSON.parse(sessionStorage.getItem(SS_MENU)); return s && s.menu && s.menu.length && Date.now() - s.at < 600000 ? s : null; } catch (e) { return null; }
+  }
+  function simpanMenu(r) { try { sessionStorage.setItem(SS_MENU, JSON.stringify({ at: Date.now(), menu: r[0], toko: r[1] })); } catch (e) {} }
+  // Dipanggil halaman setelah daftar menu selesai disusun
+  window.yaMenuSelesai = function () {
+    if (!onlineSiap) return;
+    // Halaman/tab yang belum punya menu dari HPP: kosongkan daftar lama
+    document.querySelectorAll('main [data-halaman]').forEach(function (w) {
+      var hal = w.getAttribute('data-halaman');
+      if (hal === 'semua' || adaHalaman[hal]) return;
+      w.querySelectorAll('ul, h2').forEach(function (x) { x.remove(); });
+      if (!w.querySelector('.yo-kosong')) { var p = document.createElement('p'); p.className = 'yo-kosong'; p.textContent = 'Belum ada menu di sini.'; w.insertBefore(p, w.firstChild); }
+    });
+    document.documentElement.classList.remove('yo-muat');
+    ubahTeks(); terapkanStatus();
+  };
+  function susunCSV(r, dariSimpanan) {
+    var menu = r[0] || [];
+    toko = r[1];
+    if (!menu.length) { onlineSiap = false; setTimeout(function () { menuGagal('Menu sedang disiapkan. Silakan cek lagi sebentar, atau pesan langsung di kedai.'); }, 0); return KEPALA_CSV; }
+    adaHalaman = {}; kunciMenu = {};
+    var baris = [KEPALA_CSV];
+    menu.forEach(function (m) {
+      adaHalaman[m.halaman] = true;
+      kunciMenu[m.nama.replace(/\s+/g, ' ').trim()] = m.kunci;
+      // Deskripsi menu tidak ditampilkan; baris keterangan hanya untuk stok yang tinggal sedikit ("Tinggal 3")
+      var ket = (m.sisa != null && m.sisa > 0 && m.sisa <= 5) ? 'Tinggal ' + m.sisa : '';
+      baris.push([m.halaman, m.kelompok, m.nama, m.harga, ket, m.andalan ? 'TRUE' : 'FALSE', m.habis ? 'TRUE' : 'FALSE', m.foto || ''].map(csvSel).join(','));
+    });
+    if (toko && toko.tutup_sementara && !dariSimpanan) baris.push(['status', '', 'Tutup sementara', '', toko.keterangan || '', '', 'TRUE', ''].map(csvSel).join(','));
+    onlineSiap = true;
+    fotoHero(menu);
+    setTimeout(window.yaMenuSelesai, 0);
+    return baris.join('\n');
+  }
   window.yaMenuHPP = function () {
-    return ambilMenu(1).then(function (r) {
-      var menu = r[0] || [];
-      toko = r[1];
-      if (!menu.length) { onlineSiap = false; setTimeout(function () { menuGagal('Menu sedang disiapkan. Silakan cek lagi sebentar, atau pesan langsung di kedai.'); }, 0); return KEPALA_CSV; }
-      var adaHalaman = {}; menu.forEach(function (m) { adaHalaman[m.halaman] = true; });
+    var s = ambilSimpanan();
+    if (s) {
+      // Cek ulang setelah gerakan pindah halaman selesai. Kalau internet putus, menu dari ingatan tetap tampil.
       setTimeout(function () {
-        // Halaman/tab yang belum punya menu dari HPP: kosongkan daftar lama
-        document.querySelectorAll('main [data-halaman]').forEach(function (w) {
-          var hal = w.getAttribute('data-halaman');
-          if (hal === 'semua' || adaHalaman[hal]) return;
-          w.querySelectorAll('ul, h2').forEach(function (x) { x.remove(); });
-          if (!w.querySelector('.yo-kosong')) { var p = document.createElement('p'); p.className = 'yo-kosong'; p.textContent = 'Belum ada menu di sini.'; w.insertBefore(p, w.firstChild); }
-        });
-        document.documentElement.classList.remove('yo-muat');
-      }, 0);
-      kunciMenu = {};
-      var baris = [KEPALA_CSV];
-      menu.forEach(function (m) {
-        kunciMenu[m.nama.replace(/\s+/g, ' ').trim()] = m.kunci;
-        // Deskripsi menu tidak ditampilkan; baris keterangan hanya untuk stok yang tinggal sedikit ("Tinggal 3")
-        var ket = (m.sisa != null && m.sisa > 0 && m.sisa <= 5) ? 'Tinggal ' + m.sisa : '';
-        baris.push([m.halaman, m.kelompok, m.nama, m.harga, ket, m.andalan ? 'TRUE' : 'FALSE', m.habis ? 'TRUE' : 'FALSE', m.foto || ''].map(csvSel).join(','));
-      });
-      if (toko && toko.tutup_sementara) baris.push(['status', '', 'Tutup sementara', '', toko.keterangan || '', '', 'TRUE', ''].map(csvSel).join(','));
-      onlineSiap = true;
-      setTimeout(function () { ubahTeks(); terapkanStatus(); }, 0);
-      return baris.join('\n');
-    }).catch(function () {
+        ambilMenu(1).then(function (r) {
+          var berubah = JSON.stringify(r[0]) !== JSON.stringify(s.menu) || (r[1] && r[1].tutup_sementara);
+          simpanMenu(r);
+          var csv = susunCSV(r);
+          if (berubah && window.yaMenuBaru) window.yaMenuBaru(csv);
+        }).catch(function () {});
+      }, 600);
+      return Promise.resolve(susunCSV([s.menu, s.toko], true));
+    }
+    return ambilMenu(1).then(function (r) { simpanMenu(r); return susunCSV(r); }).catch(function () {
       // Gagal terhubung: jangan pakai menu lama dari Google Sheets
       setTimeout(function () { menuGagal('Menu belum bisa dimuat. Periksa koneksi internet, lalu muat ulang halaman.'); }, 0);
       return KEPALA_CSV;
@@ -172,7 +197,7 @@ var YA_ULASAN = '';
     else if (ist && ist > new Date()) window.yaPesanOnline(false, 'istirahat sebentar, buka lagi pukul ' + jamTeks(menitWITA(ist)));
     else if (s) window.yaPesanOnline(false, 'istirahat sholat ' + s.nama + ', buka lagi pukul ' + jamTeks(s.menit + YA_ISTIRAHAT_SHOLAT));
     else window.yaPesanOnline(true);
-    ubahTeks(); heroPil();
+    ubahTeks();
   }
   /* Foto kecil di kartu menu (menu yang punya foto). Ketuk foto = buka foto besar seperti ketuk nama. */
   function pasangFotoKecil() {
@@ -217,25 +242,32 @@ var YA_ULASAN = '';
   }
   document.addEventListener('DOMContentLoaded', pasangSosmed);
 
-  /* Banner sapaan di halaman menu (desain.css) */
-  function pasangHero() {
-    var tab = document.querySelector('.tab-bar'); if (!tab || document.querySelector('.yo-hero')) return;
+  /* Spanduk di halaman menu (desain.css): memakai warna & foto kartu yang tadi dilihat di beranda */
+  window.yaHero = function () {
+    var h = document.querySelector('.yo-hero'); if (!h) return;
+    var k = null; try { k = JSON.parse(sessionStorage.getItem('yaKartuAktif')); } catch (e) {}
     var j = Math.floor(menitWITA() / 60);
     var s = j >= 4 && j < 11 ? ['Selamat pagi', 'Kopi pertama hari ini?'] : j >= 11 && j < 15 ? ['Selamat siang', 'Butuh yang dingin-dingin?']
           : j >= 15 && j < 18 ? ['Selamat sore', 'Saatnya ngopi dan ngemil.'] : ['Selamat malam', 'Masih sempat secangkir lagi.'];
-    var h = document.createElement('div'); h.className = 'yo-hero';
-    h.innerHTML = '<div><div class="yo-salam"></div><p class="yo-ajak"></p></div><span class="yo-pil"></span>';
+    if (k && k.halaman === 'kue') s[1] = 'Mau yang manis hari ini?';
+    else if (k && k.halaman === 'lainnya') s[1] = 'Mau yang segar hari ini?';
+    h.innerHTML = '<div><div class="yo-salam"></div><p class="yo-ajak"></p></div>';
     h.querySelector('.yo-salam').textContent = s[0]; h.querySelector('.yo-ajak').textContent = s[1];
-    tab.parentNode.insertBefore(h, tab);
-    heroPil();
+    if (k && k.warna) document.documentElement.style.setProperty('--ya-w', k.warna);
+    if (k && k.foto) pasangFotoHero(h, k.foto, k.bulat);
+  };
+  function pasangFotoHero(h, src, bulat) {
+    var img = document.createElement('img'); img.alt = ''; img.className = bulat ? 'kg-bulat' : '';
+    img.addEventListener('error', function () { img.remove(); });
+    img.src = src; h.appendChild(img);
   }
-  function heroPil() {
-    var p = document.querySelector('.yo-hero .yo-pil'); if (!p) return;
-    var tutup = document.body.classList.contains('ya-tutup-pesan');
-    p.textContent = tutup ? 'Pesan online tutup' : 'Pesan, ambil ± 15 menit';
+  // Pelanggan yang langsung membuka halaman menu (misalnya dari QR): pakai foto menu andalan
+  function fotoHero(menu) {
+    var h = document.querySelector('.yo-hero'); if (!h || h.querySelector('img')) return;
+    var m = menu.filter(function (x) { return x.andalan && x.foto && x.halaman === 'kopi'; })[0];
+    if (m) pasangFotoHero(h, /^https?:\/\//.test(m.foto) ? m.foto : 'Foto/' + m.foto);
   }
-  document.addEventListener('DOMContentLoaded', pasangHero);
-  setInterval(heroPil, 30000);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) window.yaHero(); });
   function cekToko() { rpc('toko_publik').then(function (t) { toko = t; terapkanStatus(); }).catch(function () { terapkanStatus(); }); }
   setInterval(terapkanStatus, 30000);
   setInterval(cekToko, 60000);
