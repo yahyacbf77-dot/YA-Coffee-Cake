@@ -60,7 +60,7 @@ li.ya-habis { opacity: 0.62; box-shadow: none; }
 main li.yo-ada-foto { position: relative; padding-left: 5.2rem; min-height: 5.2rem; }
 main li .yo-thumb {
   position: absolute; left: 0.75rem; top: 0.75rem; width: 3.8rem; height: 3.8rem;
-  object-fit: cover; border-radius: 14px; background: #efe5d8; cursor: pointer;
+  object-fit: contain; box-sizing: border-box; padding: 3px; border-radius: 14px; background: #efe5d8; cursor: pointer;
 }
 main li.ya-habis .yo-thumb { filter: grayscale(0.8); }
 main .habis { background: #f8dcd7; color: #8f2d22; }
