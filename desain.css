@@ -1,13 +1,15 @@
 /* =====================================================================
    DESAIN "Modern hangat" — gabungan C (modern, tombol tebal, kartu) + A (huruf serif, krem-karamel)
    Dipasang setelah gaya bawaan di setiap halaman, jadi cukup ubah file ini untuk mengganti tampilan.
-   Font: Playfair Display (judul, harga, merek) + DM Sans (teks, nama menu, tombol).
+   Font kedai: Young Serif (judul, harga, merek) + Figtree (teks, nama menu, tombol).
+   Dimuat dari <link> di index.html dan menu.html.
    ===================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap');
+/* Young Serif hanya punya satu ketebalan: jangan ditebalkan / dimiringkan paksa oleh browser */
+html { font-synthesis: none; }
 :root {
-  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --skrip: "Playfair Display", Georgia, serif;
-  --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --serif: "Young Serif", Georgia, "Times New Roman", serif;
+  --skrip: "Young Serif", Georgia, serif;
+  --sans: "Figtree", "Segoe UI", system-ui, sans-serif;
   --latar: #f6f1ea;
   --kartu: #fffdf9;
   --tinta: #231a14;
@@ -20,9 +22,9 @@
 }
 body, .ya-panel, button, input, select, textarea { font-family: var(--sans); }
 body { background: var(--latar); color: var(--tinta); }
-/* Judul "Menu" dan sapaan: Playfair miring (menggantikan huruf tulisan tangan) */
-h1 { font-family: var(--serif); font-style: italic; font-weight: 600; letter-spacing: -0.01em; }
-.sapa-skrip { font-family: var(--serif) !important; font-style: italic; font-weight: 600; }
+/* Judul "Menu" dan sapaan */
+h1 { font-family: var(--serif); font-style: normal; font-weight: 600; letter-spacing: -0.01em; }
+.sapa-skrip { font-family: var(--serif) !important; font-style: normal; font-weight: 600; }
 .merek, footer .info, .harga, .sub-menu { font-family: var(--serif); }
 .sub-menu { font-style: italic; }
 footer .info { font-family: var(--sans); font-size: 0.85rem; }
@@ -63,6 +65,7 @@ main li .yo-thumb {
   object-fit: contain; box-sizing: border-box; padding: 3px; border-radius: 14px; background: #efe5d8; cursor: pointer;
 }
 main li.ya-habis .yo-thumb { filter: grayscale(0.8); }
+main .andalan, main .habis { font-family: var(--sans); }
 main .habis { background: #f8dcd7; color: #8f2d22; }
 
 /* ---------- Tombol tambah: tebal & gelap (gaya C) ---------- */

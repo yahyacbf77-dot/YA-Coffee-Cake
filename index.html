@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
   :root {
     --latar: #ecebe8;      /* abu-abu terang seperti contoh */
@@ -39,7 +39,7 @@
     margin: 0;
     background: var(--latar);
     color: var(--tinta);
-    font-family: "Jost", "Segoe UI", system-ui, sans-serif;
+    font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
     line-height: 1.5;
   }
   .halaman { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.75rem 3rem; }
@@ -127,7 +127,7 @@
   .ya-panel {
     background: #fffdf9; color: #1d1a18; width: min(560px, 100%); max-height: 90vh; overflow: auto;
     border-radius: 22px 22px 0 0; padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
-    font-family: "Jost", "Segoe UI", system-ui, sans-serif; line-height: 1.45;
+    font-family: "Figtree", "Segoe UI", system-ui, sans-serif; line-height: 1.45;
     animation: ya-naik 0.28s ease-out;
   }
   @keyframes ya-naik { from { transform: translateY(48px); opacity: 0; } }
@@ -219,8 +219,8 @@
   #ya-status.ya-libur { background: #fff3df; color: #6e4419; max-width: 100%; text-align: left; }
   #ya-status.ya-libur .ya-titik { background: #e2a564; }
 
-  /* ====== HURUF ELEGAN (Cormorant Garamond + Pinyon Script) ====== */
-  :root { --serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif; --skrip: "Pinyon Script", "Cormorant Garamond", cursive; }
+  /* ====== HURUF KEDAI (Young Serif + Figtree) ====== */
+  :root { --serif: "Young Serif", Georgia, "Times New Roman", serif; --skrip: "Young Serif", Georgia, serif; }
   .merek { font-family: var(--serif); font-weight: 600; font-size: clamp(1.15rem, 5vw, 1.45rem); letter-spacing: 0.22em; white-space: nowrap; }
   .harga { font-family: var(--serif); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
   footer .info { font-family: var(--serif); font-size: 1rem; }
@@ -315,8 +315,8 @@
   .item-kue .foto-wadah { overflow: hidden; background: #3a2a22; }
   @media (hover: hover) { .item-kue .foto-link:hover .foto { transform: scale(1.06); filter: none; } }
 </style>
-<script src="pesan-online.js?v=20261224"></script>
-<link rel="stylesheet" href="desain.css?v=20261224">
+<script src="pesan-online.js?v=20261228"></script>
+<link rel="stylesheet" href="desain.css?v=20261228">
 <!-- Tampilkan halaman setelah isinya siap, supaya gerakan pindah halaman mulus -->
 <link rel="expect" href="#ya-akhir" blocking="render">
 <link rel="prefetch" href="menu.html">

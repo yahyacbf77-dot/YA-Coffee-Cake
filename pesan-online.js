@@ -376,7 +376,7 @@ var YA_ULASAN = '';
     '.yo-latar{position:fixed;inset:0;z-index:9999;background:rgba(40,25,15,.45);display:flex;align-items:flex-end;justify-content:center}' +
     '.yo-kartu{background:#fffdf9;color:#3a2a1d;width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));font-family:inherit;box-shadow:0 -10px 30px rgba(0,0,0,.2)}' +
     '@media (min-width:600px){.yo-latar{align-items:center}.yo-kartu{border-radius:20px}}' +
-    '.yo-kode{font-family:"Cormorant Garamond",Georgia,serif;font-size:46px;font-weight:700;line-height:1;color:#9a5b25;margin:4px 0 2px}' +
+    '.yo-kode{font-family:"Young Serif",Georgia,serif;font-variant-numeric:lining-nums;font-size:46px;font-weight:700;line-height:1;color:#9a5b25;margin:4px 0 2px}' +
     '.yo-status{display:inline-block;border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px;margin:10px 0}' +
     '.yo-s-menunggu{background:#fbecc9;color:#7a5200}.yo-s-diterima{background:#f3e7da;color:#7a4519}.yo-s-siap,.yo-s-selesai{background:#dcefe2;color:#23633b}.yo-s-ditolak,.yo-s-batal{background:#f8dcd7;color:#8f2d22}' +
     '.yo-kartu ul{padding-left:18px;margin:8px 0}.yo-kartu p{margin:6px 0;line-height:1.5}' +
