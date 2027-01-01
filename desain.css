@@ -216,3 +216,45 @@ body.ya-rangka.ya-tutup-pesan.ya-ada { padding-bottom: 0; }
 /* HP sangat kecil: tulisan tab tidak berdempetan */
 @media (max-width: 359px) { .tab-bar button { font-size: 0.74rem; padding-left: 0; padding-right: 0; } #ya-bar { font-size: 0.86rem; padding-left: 1rem; padding-right: 1rem; } }
 #ya-bar, .yo-chip { white-space: nowrap; }
+
+/* =====================================================================
+   DETAIL MENU SPESIAL: kartu melayang (dipasang oleh pesan-online.js)
+   ===================================================================== */
+li.yo-detail { cursor: pointer; }
+.yo-lihat-detail { border: 0; padding: 0; min-height: 44px; background: none; color: var(--karamel); font: 600 0.92rem/1.2 var(--sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.yo-lihat-detail:hover { color: var(--karamel-tua); }
+.yo-lihat-detail:focus-visible, .yo-dt button:focus-visible { outline: 3px solid var(--karamel); outline-offset: 2px; }
+.kg-kartu .yo-lihat-detail { position: absolute; right: 18px; bottom: 67px; color: var(--krem); }
+.kg-kartu .yo-lihat-detail:focus-visible { outline-color: var(--krem); }
+/* Di halaman Menu: sejajar dengan tombol Tambah (kalau tidak ada catatan stok di baris itu) */
+body:not(.ya-tutup-pesan) li.yo-detail:has(> .ya-bawah > :first-child:empty) > .yo-lihat-detail { position: relative; display: block; width: fit-content; margin-top: -40px; }
+.yo-dt {
+  position: absolute; z-index: 45; box-sizing: border-box; width: 350px; padding: 14px; color: var(--tinta);
+  background: var(--kartu); border: 1px solid var(--garis); border-radius: 24px; box-shadow: 0 22px 50px -22px rgba(60, 35, 15, 0.55);
+  visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s;
+}
+.yo-dt.tampil { visibility: visible; opacity: 1; transform: none; transition: opacity 0.18s, transform 0.18s; }
+.yo-dt img { display: block; width: 100%; object-fit: cover; background: #efe5d8; }
+.yo-dt-besar { aspect-ratio: 4 / 3; border-radius: 14px; }
+.yo-dt-kecil { display: flex; gap: 8px; margin-top: 8px; }
+.yo-dt-kecil button { flex: 1 1 0; max-width: 25%; min-width: 0; padding: 0; border: 2px solid transparent; border-radius: 12px; background: none; overflow: hidden; cursor: pointer; }
+.yo-dt-kecil button[aria-pressed="true"] { border-color: var(--karamel); }
+.yo-dt-kecil img { aspect-ratio: 1; border-radius: 9px; }
+.yo-dt h3 { margin: 12px 0 0; font: 400 1.3rem/1.2 var(--serif); text-transform: capitalize; }
+.yo-dt p { margin: 4px 0 0; }
+.yo-dt .yo-dt-harga { font-family: var(--serif); color: var(--karamel); font-variant-numeric: lining-nums; }
+.yo-dt .yo-dt-teks { font-size: 0.97rem; line-height: 1.5; white-space: pre-line; }
+.yo-dt dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 10px 0 0; font-size: 0.9rem; }
+.yo-dt dt { color: var(--tinta-redup); } .yo-dt dd { margin: 0; font-weight: 600; }
+@media (min-height: 780px) { .yo-dt-besar { aspect-ratio: 1; } }
+.yo-dt:not(.yo-dt-lembar) { max-height: calc(100vh - 20px); overflow-y: auto; }
+.yo-dt-tutup { display: none; }
+.yo-dt-lembar { position: fixed; z-index: 71; left: 0; right: 0; bottom: 0; width: auto; max-width: 560px; margin: 0 auto; max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; border-radius: 24px 24px 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateY(30px); }
+.yo-dt-lembar .yo-dt-tutup { display: block; position: absolute; z-index: 1; top: 22px; right: 22px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--krem); color: var(--tinta); font-size: 1.1rem; cursor: pointer; }
+.yo-dt-tirai { position: fixed; inset: 0; z-index: 70; background: rgba(35, 26, 20, 0.55); }
+.yo-dt-tirai[hidden] { display: none; }
+html.yo-dt-kunci, html.yo-dt-kunci body { overflow: hidden; }
+@media (min-width: 760px) { .kg-kartu .yo-lihat-detail { right: 22px; bottom: 71px; } }
+@media (prefers-reduced-motion: reduce) { .yo-dt { transition: none !important; } }
+/* HP: nama menu spesial sedikit lebih kecil supaya tidak menyentuh lingkaran foto */
+@media (max-width: 759px) { .depan main .yo-detail .kg-kartu .nama { font-size: 1.3rem; } }

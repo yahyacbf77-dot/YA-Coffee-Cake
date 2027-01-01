@@ -106,15 +106,27 @@ var YA_ULASAN = '';
     document.documentElement.classList.remove('yo-muat');
     ubahTeks(); terapkanStatus();
   };
+  // Detail menu spesial (diisi di HPP): keterangan berisi JSON {d: deskripsi, f: [foto], i: isi, t: tahan}
+  function simpanDetail(m) {
+    var o = {}, k = (m.keterangan || '').trim();
+    if (k.charAt(0) === '{') { try { o = JSON.parse(k) || {}; } catch (e) {} } else if (k) o = { d: k };
+    var foto = [];
+    [m.foto].concat(Array.isArray(o.f) ? o.f : []).forEach(function (f) {
+      f = String(f || '').trim(); if (!f) return;
+      f = /^https?:\/\//.test(f) ? f : 'Foto/' + f; if (foto.indexOf(f) < 0) foto.push(f);
+    });
+    if (o.d || o.i || o.t || foto.length > 1) window.yaDetail[m.nama.replace(/\s+/g, ' ').trim()] = { foto: foto.slice(0, 5), teks: o.d || '', isi: o.i || '', tahan: o.t || '', harga: m.harga };
+  }
   function susunCSV(r, dariSimpanan) {
     var menu = r[0] || [];
     toko = r[1];
     if (!menu.length) { onlineSiap = false; setTimeout(function () { menuGagal('Menu sedang disiapkan. Silakan cek lagi sebentar, atau pesan langsung di kedai.'); }, 0); return KEPALA_CSV; }
-    adaHalaman = {}; kunciMenu = {};
+    adaHalaman = {}; kunciMenu = {}; window.yaDetail = {};
     var baris = [KEPALA_CSV];
     menu.forEach(function (m) {
       adaHalaman[m.halaman] = true;
       kunciMenu[m.nama.replace(/\s+/g, ' ').trim()] = m.kunci;
+      if (m.halaman === 'spesial') simpanDetail(m);
       // Deskripsi menu tidak ditampilkan; baris keterangan hanya untuk stok yang tinggal sedikit ("Tinggal 3")
       var ket = (m.sisa != null && m.sisa > 0 && m.sisa <= 5) ? 'Tinggal ' + m.sisa : '';
       baris.push([m.halaman, m.kelompok, m.nama, m.harga, ket, m.andalan ? 'TRUE' : 'FALSE', m.habis ? 'TRUE' : 'FALSE', m.foto || ''].map(csvSel).join(','));
@@ -450,4 +462,138 @@ var YA_ULASAN = '';
     document.body.appendChild(c);
   }
   document.addEventListener('DOMContentLoaded', gambarChip);
+})();
+
+
+/* =====================================================================
+   DETAIL MENU SPESIAL: kartu melayang
+   Laptop: muncul di samping menu saat kursor diarahkan. HP / layar sempit: diketuk, muncul dari bawah.
+   Foto detail baru diunduh saat kartunya dibuka.
+   ===================================================================== */
+(function () {
+  var panel, tirai, aktif = null, lembar = false, waktu, pemicu;
+  function el(tag, cls, teks) { var e = document.createElement(tag); if (cls) e.className = cls; if (teks != null) e.textContent = teks; return e; }
+  function namaLi(li) {
+    if (li.dataset.kgNama) return li.dataset.kgNama;
+    var n = li.querySelector('.nama'); if (!n) return '';
+    n = n.cloneNode(true); n.querySelectorAll('.andalan, .habis, .ya-ikon-foto').forEach(function (x) { x.remove(); });
+    return n.textContent;
+  }
+  function detail(li) { return (window.yaDetail || {})[namaLi(li).replace(/\s+/g, ' ').trim()]; }
+
+  /* Tombol "Lihat detail" di menu yang punya detail */
+  function pasang() {
+    if (!window.yaDetail || !Object.keys(window.yaDetail).length) return;
+    document.querySelectorAll('#kg-rel > li:not(.yo-detail), .panel[data-halaman="spesial"] li:not(.yo-detail)').forEach(function (li) {
+      if (!detail(li)) return;
+      li.classList.add('yo-detail');
+      // Foto melayang yang lama tidak dipakai untuk menu ini (foto kecilnya sudah terpasang)
+      if (!li.dataset.kgNama) { li.removeAttribute('data-foto'); var ik = li.querySelector('.ya-ikon-foto'); if (ik) ik.remove(); li.querySelector('.nama').removeAttribute('title'); }
+      var b = el('button', 'yo-lihat-detail', 'Lihat detail'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
+      (li.querySelector('.kg-kartu') || li).appendChild(b);
+    });
+  }
+  new MutationObserver(pasang).observe(document.documentElement, { childList: true, subtree: true });
+
+  function siapkan() {
+    if (panel) return;
+    tirai = el('div', 'yo-dt-tirai'); tirai.hidden = true; tirai.addEventListener('click', tutup);
+    panel = el('div', 'yo-dt'); panel.setAttribute('role', 'dialog'); panel.tabIndex = -1;
+    document.body.appendChild(tirai); document.body.appendChild(panel);
+    panel.addEventListener('click', function (e) { if (e.target.closest('.yo-dt-tutup')) tutup(); else gantiFoto(e); });
+    panel.addEventListener('mouseover', gantiFoto);
+  }
+  function gantiFoto(e) {
+    var b = e.target.closest('.yo-dt-kecil button'); if (!b) return;
+    panel.querySelector('.yo-dt-besar').src = b.firstChild.src;
+    panel.querySelectorAll('.yo-dt-kecil button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+  }
+  function isi(li, d) {
+    var nama = namaLi(li).trim();
+    panel.innerHTML = ''; panel.setAttribute('aria-label', 'Detail ' + nama);
+    var x = el('button', 'yo-dt-tutup', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Tutup'); panel.appendChild(x);
+    if (d.foto.length) {
+      var besar = el('img', 'yo-dt-besar'); besar.alt = nama; besar.src = d.foto[0]; panel.appendChild(besar);
+      besar.addEventListener('error', function () { besar.remove(); });
+    }
+    if (d.foto.length > 1) {
+      var k = el('div', 'yo-dt-kecil');
+      d.foto.forEach(function (f, i) {
+        var b = el('button'), g = el('img'); b.type = 'button'; b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.setAttribute('aria-pressed', i === 0);
+        g.alt = ''; g.addEventListener('error', function () { b.remove(); }); g.src = f; b.appendChild(g); k.appendChild(b);
+      });
+      panel.appendChild(k);
+    }
+    panel.appendChild(el('h3', null, nama));
+    panel.appendChild(el('p', 'yo-dt-harga', 'Rp' + Number(d.harga).toLocaleString('id-ID')));
+    if (d.teks) panel.appendChild(el('p', 'yo-dt-teks', d.teks));
+    if (d.isi || d.tahan) {
+      var dl = el('dl');
+      [['Isi', d.isi], ['Tahan', d.tahan]].forEach(function (r) { if (r[1]) { dl.appendChild(el('dt', null, r[0])); dl.appendChild(el('dd', null, r[1])); } });
+      panel.appendChild(dl);
+    }
+  }
+  // Ruang kosong di samping menu. Kurang dari 270px: pakai lembar dari bawah.
+  function ruang(li) {
+    var r = (li.querySelector('.kg-kartu') || li).getBoundingClientRect(), w = document.documentElement.clientWidth;
+    var kanan = w - r.right - 26, kiri = r.left - 26, diKanan = kanan >= 270 || kanan >= kiri;
+    return { r: r, kanan: diKanan, lebar: Math.min(350, diKanan ? kanan : kiri) };
+  }
+  function buka(li, klik) {
+    clearTimeout(waktu);
+    if (aktif === li) return;
+    var d = detail(li); if (!d) return;
+    var p = ruang(li), sempit = innerWidth < 760 || p.lebar < 270;
+    if (sempit && !klik) return;
+    tutup(); siapkan(); isi(li, d); aktif = li; lembar = sempit;
+    panel.classList.toggle('yo-dt-lembar', sempit); tirai.hidden = !sempit;
+    panel.style.cssText = '';
+    if (sempit) {
+      pemicu = document.activeElement; document.documentElement.classList.add('yo-dt-kunci');
+      panel.setAttribute('aria-modal', 'true');
+    } else {
+      panel.removeAttribute('aria-modal');
+      panel.style.width = p.lebar + 'px';
+      // Tinggi foto sudah dipesan lewat CSS (aspect-ratio), jadi ukurannya bisa dihitung sebelum foto datang
+      var t = panel.offsetHeight, y = Math.max(10, Math.min(p.r.top + p.r.height / 2 - t / 2, innerHeight - t - 10));
+      panel.style.left = (p.kanan ? p.r.right + 14 : p.r.left - 14 - p.lebar) + scrollX + 'px';
+      panel.style.top = y + scrollY + 'px';
+    }
+    void panel.offsetWidth; panel.classList.add('tampil');
+    if (sempit) panel.querySelector('.yo-dt-tutup').focus({ preventScroll: true });
+  }
+  function tutup() {
+    clearTimeout(waktu); if (!aktif) return;
+    aktif = null; panel.classList.remove('tampil'); tirai.hidden = true;
+    if (lembar) { lembar = false; document.documentElement.classList.remove('yo-dt-kunci'); if (pemicu && pemicu.isConnected) pemicu.focus({ preventScroll: true }); }
+  }
+
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType !== 'mouse' || lembar) return;
+    if (panel && panel.contains(e.target)) { clearTimeout(waktu); return; }
+    var li = e.target.closest && e.target.closest('li.yo-detail');
+    // Di beranda hanya kartu yang sedang di tengah
+    if (li && li.dataset.kgNama && !li.querySelector('.kg-kini')) li = null;
+    clearTimeout(waktu);
+    if (li) { if (li !== aktif) waktu = setTimeout(function () { buka(li); }, 130); }
+    else if (aktif) waktu = setTimeout(tutup, 260);
+  });
+  document.documentElement.addEventListener('pointerleave', function () { if (aktif && !lembar) waktu = setTimeout(tutup, 260); });
+  document.addEventListener('click', function (e) {
+    var li = e.target.closest && e.target.closest('li.yo-detail');
+    if (!li) { if (aktif && !lembar && !panel.contains(e.target)) tutup(); return; }
+    if (!e.target.closest('.yo-lihat-detail') && e.target.closest('a, button, .ya-ctl, .kg-aksi')) return;
+    buka(li, true);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!aktif) return;
+    if (e.key === 'Escape') { tutup(); return; }
+    if (e.key === 'Tab' && lembar) {
+      var b = panel.querySelectorAll('button'), a = b[0], z = b[b.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  addEventListener('resize', tutup); addEventListener('hashchange', tutup); addEventListener('pagehide', tutup);
+  document.addEventListener('scroll', function (e) { if (aktif && !lembar && e.target.id === 'kg-rel') tutup(); }, true);
 })();
