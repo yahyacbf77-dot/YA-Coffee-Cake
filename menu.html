@@ -22,6 +22,7 @@
 <meta property="og:image:alt" content="Logo YA Coffee &amp; Cake dengan es kopi susu gula aren, roti kopi, dan matcha latte">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preconnect" href="https://yafjkwjcfknhymeoinqd.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Young+Serif&display=swap" rel="stylesheet">
@@ -383,8 +384,8 @@
   /* Pindah dari beranda: daftar menu naik sedikit */
   ::view-transition-new(root) { animation: ya-vt-naik 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) 0.13s both !important; }
 </style>
-<script src="pesan-online.js?v=20270101"></script>
-<link rel="stylesheet" href="desain.css?v=20270101">
+<script src="pesan-online.js?v=20270102"></script>
+<link rel="stylesheet" href="desain.css?v=20270102">
 <!-- Tampilkan halaman setelah isinya siap, supaya gerakan pindah halaman mulus -->
 <link rel="expect" href="#ya-akhir" blocking="render">
 <link rel="prefetch" href="index.html">
@@ -1103,6 +1104,7 @@ var YA_SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsOLSZKUcKFPdyY
       p.classList.add('masuk');
     }
     try { history.replaceState(null, '', '#' + tabs[i].getAttribute('data-tab')); } catch (e) {}
+    if (pindah && window.yaHero) window.yaHero(tabs[i].getAttribute('data-tab'));
     // Kalau tab-bar sedang menempel di atas, naikkan layar ke awal menu
     if (animasi && bar.getBoundingClientRect().top <= 10) {
       window.scrollTo({ top: jendela.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 20, behavior: kurangGerak ? 'auto' : 'smooth' });

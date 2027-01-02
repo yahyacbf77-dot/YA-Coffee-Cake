@@ -210,6 +210,18 @@ var YA_ULASAN = '';
     else if (s) window.yaPesanOnline(false, 'istirahat sholat ' + s.nama + ', buka lagi pukul ' + jamTeks(s.menit + YA_ISTIRAHAT_SHOLAT));
     else window.yaPesanOnline(true);
     ubahTeks();
+    tombolTanya(!!toko && toko.pesan_online === false && !toko.tutup_sementara);
+  }
+  // Pesan online dimatikan dari kasir: pelanggan tetap punya jalan untuk bertanya
+  function tombolTanya(tampil) {
+    var a = document.querySelector('.yo-tanya'), info = document.querySelector('.ya-info-pesan');
+    if (!a) {
+      if (!tampil || !info) return;
+      a = document.createElement('a'); a.className = 'yo-tanya'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Tanya lewat WhatsApp';
+      a.href = 'https://wa.me/' + YA_WA + '?text=' + encodeURIComponent('Halo YA Coffee & Cake, saya mau tanya menu.');
+      info.insertAdjacentElement('afterend', a);
+    }
+    a.hidden = !tampil;
   }
   /* Foto kecil di kartu menu (menu yang punya foto). Ketuk foto = buka foto besar seperti ketuk nama. */
   function pasangFotoKecil() {
@@ -254,30 +266,43 @@ var YA_ULASAN = '';
   }
   document.addEventListener('DOMContentLoaded', pasangSosmed);
 
-  /* Spanduk di halaman menu (desain.css): memakai warna & foto kartu yang tadi dilihat di beranda */
-  window.yaHero = function () {
+  /* Spanduk di halaman menu (desain.css): kalimat, warna, dan fotonya mengikuti tab yang dibuka.
+     Kalau tab itu sama dengan kartu yang tadi dilihat di beranda, warna & foto kartu itu yang dipakai. */
+  var heroMenu = [], heroTab = '';
+  var HERO_WARNA = { kopi: '#9a5b25', lainnya: '#3d5526', kue: '#6d3c1b', spesial: '#3a2118' };
+  window.yaHero = function (tab) {
     var h = document.querySelector('.yo-hero'); if (!h) return;
+    heroTab = tab || heroTab || location.hash.slice(1); if (!HERO_WARNA[heroTab]) heroTab = 'kopi';
     var k = null; try { k = JSON.parse(sessionStorage.getItem('yaKartuAktif')); } catch (e) {}
+    if (k && k.halaman !== heroTab) k = null;
     var j = Math.floor(menitWITA() / 60);
     var s = j >= 4 && j < 11 ? ['Selamat pagi', 'Kopi pertama hari ini?'] : j >= 11 && j < 15 ? ['Selamat siang', 'Butuh yang dingin-dingin?']
           : j >= 15 && j < 18 ? ['Selamat sore', 'Saatnya ngopi dan ngemil.'] : ['Selamat malam', 'Masih sempat secangkir lagi.'];
-    if (k && k.halaman === 'kue') s[1] = 'Mau yang manis hari ini?';
-    else if (k && k.halaman === 'lainnya') s[1] = 'Mau yang segar hari ini?';
+    s[1] = { kue: 'Mau yang manis hari ini?', lainnya: 'Mau yang segar hari ini?', spesial: 'Ada yang spesial buat kamu.' }[heroTab] || s[1];
     h.innerHTML = '<div><div class="yo-salam"></div><p class="yo-ajak"></p></div>';
     h.querySelector('.yo-salam').textContent = s[0]; h.querySelector('.yo-ajak').textContent = s[1];
-    if (k && k.warna) document.documentElement.style.setProperty('--ya-w', k.warna);
-    if (k && k.foto) pasangFotoHero(h, k.foto, k.bulat);
+    document.documentElement.style.setProperty('--ya-w', k && k.warna || HERO_WARNA[heroTab]);
+    if (k && k.foto) pasangFotoHero(h, k.foto, k.bulat); else fotoHero();
   };
   function pasangFotoHero(h, src, bulat) {
     var img = document.createElement('img'); img.alt = ''; img.className = bulat ? 'kg-bulat' : '';
     img.addEventListener('error', function () { img.remove(); });
+    // Foto yang ada latarnya (bukan potongan transparan) dibuat bulat
+    if (bulat === undefined) img.addEventListener('load', function () {
+      try {
+        var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 24; x.drawImage(img, 0, 0, 24, 24);
+        img.classList.toggle('kg-bulat', [[0, 0], [23, 0], [0, 23], [23, 23]].every(function (p) { return x.getImageData(p[0], p[1], 1, 1).data[3] > 200; }));
+      } catch (e) {}
+    });
     img.src = src; h.appendChild(img);
   }
-  // Pelanggan yang langsung membuka halaman menu (misalnya dari QR): pakai foto menu andalan
+  // Foto menu di tab itu: yang Andalan dulu, lalu menu lain yang punya foto. Tab kue tanpa foto memakai foto umum.
   function fotoHero(menu) {
-    var h = document.querySelector('.yo-hero'); if (!h || h.querySelector('img')) return;
-    var m = menu.filter(function (x) { return x.andalan && x.foto && x.halaman === 'kopi'; })[0];
+    if (menu) heroMenu = menu;
+    var h = document.querySelector('.yo-hero'); if (!h || !heroMenu.length || h.querySelector('img')) return;
+    var ada = heroMenu.filter(function (x) { return x.foto && x.halaman === heroTab; }), m = ada.filter(function (x) { return x.andalan; })[0] || ada[0];
     if (m) pasangFotoHero(h, /^https?:\/\//.test(m.foto) ? m.foto : 'Foto/' + m.foto);
+    else if (heroTab === 'kue') pasangFotoHero(h, 'Gambar/beranda-kue.webp', true);
   }
   window.addEventListener('pageshow', function (e) { if (e.persisted) window.yaHero(); });
   function cekToko() { rpc('toko_publik').then(function (t) { toko = t; terapkanStatus(); }).catch(function () { terapkanStatus(); }); }

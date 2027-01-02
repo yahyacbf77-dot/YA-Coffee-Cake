@@ -22,6 +22,7 @@
 <meta property="og:image:alt" content="Logo YA Coffee &amp; Cake dengan es kopi susu gula aren, roti kopi, dan matcha latte">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preconnect" href="https://yafjkwjcfknhymeoinqd.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Young+Serif&display=swap" rel="stylesheet">
@@ -315,8 +316,8 @@
   .item-kue .foto-wadah { overflow: hidden; background: #3a2a22; }
   @media (hover: hover) { .item-kue .foto-link:hover .foto { transform: scale(1.06); filter: none; } }
 </style>
-<script src="pesan-online.js?v=20270101"></script>
-<link rel="stylesheet" href="desain.css?v=20270101">
+<script src="pesan-online.js?v=20270102"></script>
+<link rel="stylesheet" href="desain.css?v=20270102">
 <!-- Tampilkan halaman setelah isinya siap, supaya gerakan pindah halaman mulus -->
 <link rel="expect" href="#ya-akhir" blocking="render">
 <link rel="prefetch" href="menu.html">
@@ -428,19 +429,19 @@
     <ul class="kg-rel" id="kg-rel" tabindex="0" aria-label="Geser untuk melihat menu andalan">
       <li data-kg-foto="Gambar/beranda-kopi.webp" data-kg-kategori="kopi"><article class="kg-kartu" style="--warna:#9a5b25;--aksen:#e3ab6c">
         <svg class="kg-cincin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" pathLength="100" stroke-dasharray="88 12"/></svg>
-        <img class="kg-foto" src="Gambar/beranda-kopi.webp" alt="">
+        <img class="kg-foto" data-src="Gambar/beranda-kopi.webp" alt="">
         <h2 class="nama">Aneka es kopi</h2><p class="kg-ket">Racikan dingin dan hangat</p>
         <div class="kg-aksi"><a class="kg-lihat" href="menu.html#kopi">Lihat pilihannya</a></div>
       </article></li>
       <li data-kg-foto="Gambar/beranda-kue.webp" data-kg-kategori="kue"><article class="kg-kartu" style="--warna:#3a2118;--aksen:#c98c58">
         <svg class="kg-cincin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" pathLength="100" stroke-dasharray="88 12"/></svg>
-        <img class="kg-foto kg-bulat" src="Gambar/beranda-kue.webp" alt="">
+        <img class="kg-foto kg-bulat" data-src="Gambar/beranda-kue.webp" alt="">
         <h2 class="nama">Kue &amp; Roti</h2><p class="kg-ket">Teman minum kopi</p>
         <div class="kg-aksi"><a class="kg-lihat" href="menu.html#kue">Lihat pilihannya</a></div>
       </article></li>
       <li data-kg-foto="Gambar/beranda-spesial.webp" data-kg-kategori="lainnya"><article class="kg-kartu" style="--warna:#3d5526;--aksen:#a9c27a">
         <svg class="kg-cincin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" pathLength="100" stroke-dasharray="88 12"/></svg>
-        <img class="kg-foto" src="Gambar/beranda-spesial.webp" alt="">
+        <img class="kg-foto" data-src="Gambar/beranda-spesial.webp" alt="">
         <h2 class="nama">Non Coffee</h2><p class="kg-ket">Matcha, cokelat, dan teh</p>
         <div class="kg-aksi"><a class="kg-lihat" href="menu.html#lainnya">Lihat pilihannya</a></div>
       </article></li>
@@ -851,7 +852,14 @@ var KG_FOTO_SEMENTARA = {
     tuju = (i + li.length) % li.length;
     var x = li[tuju]; rel.scrollTo({ left: x.offsetLeft + x.offsetWidth / 2 - rel.clientWidth / 2, behavior: halus });
   }
+  /* Foto tiga kartu cadangan baru diunduh kalau kartunya benar-benar tampil: saat menu dari HPP sudah tersusun, atau gagal dimuat */
+  function fotoCadangan() {
+    if (document.documentElement.classList.contains('yo-muat')) return;
+    rel.querySelectorAll('img[data-src]').forEach(function (g) { g.src = g.getAttribute('data-src'); g.removeAttribute('data-src'); });
+  }
+  new MutationObserver(fotoCadangan).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   function mulai() {
+    fotoCadangan();
     li = [].slice.call(rel.children); titik.innerHTML = li.map(function () { return '<i></i>'; }).join('');
     // Kembali dari halaman menu: lanjut di kartu yang tadi dilihat
     var a = null; try { a = JSON.parse(sessionStorage.getItem('yaKartuAktif')); } catch (e) {}
